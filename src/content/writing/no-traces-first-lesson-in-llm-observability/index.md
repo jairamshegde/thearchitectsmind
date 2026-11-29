@@ -67,7 +67,7 @@ How does the server learn the client's trace ID in the first place? The caller s
 
 My bookmark recommender is a LangGraph app, traced with OpenInference's LangChain instrumentor. Some of its nodes crawl pages, and I wrapped those crawls in spans of my own. Left alone, those crawl spans would start new traces instead of nesting under their node. I added one extra step from the beginning, and in Phoenix they sit where they belong:
 
-![The fetch_candidates node in Phoenix, with eight crawl_page spans nested under it](/public/uploads/fetch-candidates-trace.png)
+![The fetch_candidates node in Phoenix, with eight crawl_page spans nested under it](fetch-candidates-trace.png)
 
 Here's where a crawl span gets created, trimmed from my crawler class (it uses [Crawl4AI](https://github.com/unclecode/crawl4ai)):
 
