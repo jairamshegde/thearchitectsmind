@@ -9,7 +9,6 @@ interface Props {
 }
 const { project } = Astro.props;
 const { title, summary, stack, cover, date, links } = project.data;
-const name = title.split(':')[0].trim();
 const meta = links?.repo ? `${date.getUTCFullYear()}, open source` : `${date.getUTCFullYear()}`;
 ---
 <a class:list={['feat', { 'no-media': !cover }]} href={withBase(`/projects/${project.id}/`)}>
@@ -20,7 +19,7 @@ const meta = links?.repo ? `${date.getUTCFullYear()}, open source` : `${date.get
   )}
   <div class="feat-body">
     <span class="feat-meta">{meta}</span>
-    <h3>{name}</h3>
+    <h3>{title}</h3>
     <p class="feat-desc">{summary}</p>
     <ul class="tags">{stack.slice(0, 4).map((s) => <li class="tag">{s}</li>)}</ul>
     <span class="pill pill-outline feat-cta">{isCaseStudy(project.data) ? 'View case study' : 'View project'}</span>

@@ -190,6 +190,5 @@ Next, I will build these parts:
 - Recall and precision for a policy check
 - Evals that fit the architecture
 
-## NOTE
-
+> [!NOTE]
 > **A note on the client.** Northwind Logistics is not a real company. I invented it for this project. It has 800 employees, a 13-section expense policy and a set of test data. I wanted to practise the full job, including discovery and success criteria. The code was not my only goal. All technical results in this post come from real runs: the agents, the bugs and the eval numbers.
