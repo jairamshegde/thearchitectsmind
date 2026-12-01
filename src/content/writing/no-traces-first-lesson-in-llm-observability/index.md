@@ -12,6 +12,8 @@ tags:
   - langgraph
   - opentelemetry
 cover: pheonix_observability.png
+series: arize-phoenix
+part: 1
 featured: true
 draft: false
 ---
