@@ -12,7 +12,8 @@
   --tab-off: #A3A39D;
 
   --display: 'Instrument Sans', Inter, system-ui, sans-serif;
-  --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: var(--sans-body);
   /* The hero and footer keep the original pair; they set these on their own root. */
   --display-brand: 'Funnel Display', 'Inter Tight', system-ui, sans-serif;
   --sans-brand: 'Inter Tight', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
