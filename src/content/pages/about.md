@@ -11,7 +11,7 @@ summary:
   - label: working on now
     value: AI agents for enterprise clients, and their evals
 writeAbout: On this blog, I write about building AI agents that work in the real world. Expect posts on agent design, evals and observability, agentic coding for teams, and lessons from enterprise data. I also write about personal projects, where I build things from scratch to sharpen how I think. Each post starts from the core question and builds up from there, including the mistakes I made along the way.
-outside: I like to measure things and analyze the results. The strangest thing I've measured so far is
+outside: "Outside work, I spend my time on three things: analytics, AI and automation, and personal knowledge management. Analytics is the oldest habit. I like to measure things and analyze the results. The strangest thing I've measured so far is"
 saltLabel: how many salt crystals I eat per meal
 saltLine: It's almost the digits of pi, so I like to say I eat pi salt.
 contact: If you're working on agents or evals, or just want to talk through a hard problem, I'd like to hear from you. I'm open to collaborations, speaking, and conversations about building reliable AI.
