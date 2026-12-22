@@ -311,3 +311,20 @@ for (const route of ['./writing/', './writing/mingraph/']) {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 }
+
+test('ideas: three cards leave no hole in the second row', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('./');
+  await page.locator('#writing .ideas li').nth(3).evaluate((el) => el.remove());
+  const list = (await page.locator('#writing .ideas').boundingBox())!;
+  const last = (await page.locator('#writing .ideas li').last().boundingBox())!;
+  expect(Math.round(last.width)).toBe(Math.round(list.width));
+});
+
+test('series: a long name does not push a 320px phone sideways', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('./');
+  await page.locator('#series h2').evaluate((el) => { el.textContent = 'Exploring Arize Phoenix: Observability for GenAI Applications'; });
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});

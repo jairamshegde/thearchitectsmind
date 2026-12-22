@@ -36,7 +36,8 @@ const minutes = parts.reduce((sum, p) => sum + p.minutes, 0);
   @media (max-width: 720px) {
     /* name over size, so the button keeps its place on the right */
     .sec-top { flex-wrap: nowrap; }
-    .series-name { flex-direction: column; }
+    .series-name { flex-direction: column; min-width: 0; }
+    h2 { max-width: 100%; overflow-wrap: anywhere; }
     .series-cta { flex: none; }
   }
   @media (max-width: 600px) {
