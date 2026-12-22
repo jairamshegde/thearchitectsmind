@@ -69,6 +69,13 @@ const isCurrent = (path: string) => here.startsWith(withBase(path));
     .nav { gap: 6px; font-size: 13px; }
     .contact-pill { padding: 0 12px; }
   }
+  /* the Menu button needs a script: without one, the links wrap onto their own row */
+  @media (max-width: 720px) and (scripting: none) {
+    .menu-btn { display: none; }
+    .bar, .nav { flex-wrap: wrap; }
+    .links { display: flex; flex-wrap: wrap; order: 1; flex-basis: 100%; position: static; gap: 0 20px; padding: 0; border: 0; background: none; }
+    .links a + a { border-top: 0; }
+  }
 </style>
 
 <script>
