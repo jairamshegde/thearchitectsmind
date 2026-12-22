@@ -37,12 +37,15 @@ describe('/writing/', () => {
     expect(p.querySelector('main')?.toString()).not.toMatch(/[→↗←]/);
   });
 
-  it('offers "All" plus at most 10 tag filters, each matching a card', () => {
-    const buttons = p.querySelectorAll('.tag-filter button');
-    expect(buttons[0].text).toBe('All');
-    expect(buttons.length).toBeLessThanOrEqual(11);
-    const cardTags = p.querySelectorAll('a.wcard').flatMap((a) => JSON.parse(a.getAttribute('data-tags')!));
-    for (const b of buttons.slice(1)) expect(cardTags).toContain(b.getAttribute('data-tag'));
+  it('shows the idea drawing on every card, with no cover image, description or tag filter', () => {
+    expect(p.querySelectorAll('.latest-media [data-idea] svg')).toHaveLength(1);
+    expect(p.querySelectorAll('.latest-media img')).toHaveLength(0);
+    for (const card of p.querySelectorAll('a.wcard')) {
+      expect(card.querySelectorAll('[data-idea] svg')).toHaveLength(1);
+      expect(card.querySelector('.wtitle')?.text).toBeTruthy();
+      expect(card.querySelector('.wdesc')).toBeNull();
+    }
+    expect(p.querySelector('.tag-filter')).toBeNull();
   });
 });
 
@@ -128,6 +131,10 @@ describe('/writing/mingraph/ (series index)', () => {
     expect(rows).toHaveLength(8);
     expect(rows.map((r) => r.querySelector('.row-label')?.text)).toEqual(['Part 1', 'Part 2', 'Part 3', 'Part 4', 'Part 5', 'Part 6', 'Part 7', 'Part 8']);
     expect(rows[0].getAttribute('href')).toBe(`${BASE}/writing/mingraph/phase-0-oop-finally-clicked/`);
-    for (const r of rows) expect(r.querySelector('.row-time')?.text).toMatch(/^\d+ min$/);
+    for (const r of rows) {
+      expect(r.querySelector('.row-time')?.text).toMatch(/^\d+ min$/);
+      expect(r.querySelectorAll('[data-idea] svg')).toHaveLength(1);
+      expect(r.querySelectorAll('[data-idea] rect.insight').length).toBeGreaterThan(0);
+    }
   });
 });

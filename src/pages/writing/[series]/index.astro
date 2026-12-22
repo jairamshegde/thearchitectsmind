@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import IdeaArt from '../../../components/IdeaArt.astro';
 import PageHead from '../../../components/PageHead.astro';
 import { published } from '../../../lib/collections';
 import { postPath, seriesParts } from '../../../lib/content';
@@ -32,6 +33,7 @@ const rows = await Promise.all(parts.map(async (post) => ({ post, minutes: (awai
           <li>
             <a class="row" href={withBase(postPath(post))}>
               <span class="row-label">Part {i + 1}</span>
+              <IdeaArt id={post.id} />
               <span class="row-title">{post.data.title}<span class="row-dek">{post.data.description}</span></span>
               <span class="row-time">{minutes} min</span>
             </a>
@@ -45,10 +47,11 @@ const rows = await Promise.all(parts.map(async (post) => ({ post, minutes: (awai
 <style>
   .series-sec { padding-bottom: 80px; }
   .rows { list-style: none; margin: 0; padding: 0; }
-  .row { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr) 80px; gap: 20px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .row { position: relative; display: grid; grid-template-columns: 72px 132px minmax(0, 1fr) 72px; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); }
   .row::before { content: ''; position: absolute; inset: 0 -20px; border-radius: 10px; background: var(--soft); opacity: 0; transform: scaleY(.85); transition: opacity .35s var(--ease), transform .45s var(--ease); }
   .row:hover::before { opacity: 1; transform: none; }
   .row > * { position: relative; }
+  .row :global(.idea-art) { aspect-ratio: 26 / 20; border-radius: 10px; }
   .row-label, .row-time { font-size: 13px; font-weight: 500; color: var(--muted); }
   .row-time { text-align: right; }
   .row-title { font-size: 22px; font-weight: 500; line-height: 1.3; letter-spacing: -.012em; transition: transform .45s var(--ease); }
@@ -56,8 +59,10 @@ const rows = await Promise.all(parts.map(async (post) => ({ post, minutes: (awai
   .row-dek { display: block; margin-top: 6px; font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
   @media (max-width: 720px) {
     .series-sec { padding-bottom: 56px; }
-    .row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'label time' 'title title'; gap: 8px 16px; }
+    .row { grid-template-columns: 112px minmax(0, 1fr) auto; grid-template-areas: 'art label time' 'art title title'; grid-template-rows: auto 1fr; gap: 6px 16px; align-items: start; }
+    .row :global(.idea-art) { grid-area: art; }
+    .row-dek { display: none; }
     .row::before { inset: 0 -10px; }
-    .row-label { grid-area: label; } .row-time { grid-area: time; } .row-title { grid-area: title; font-size: 20px; }
+    .row-label { grid-area: label; } .row-time { grid-area: time; } .row-title { grid-area: title; font-size: 18px; }
   }
 </style>

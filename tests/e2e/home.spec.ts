@@ -298,3 +298,16 @@ test('about page: the salt link reveals the count, and the number flips to pi an
   await expect(num).not.toHaveClass(/\bpi\b/);
   await expect(line).toHaveCSS('opacity', '0');
 });
+
+for (const route of ['./writing/', './writing/mingraph/']) {
+  test(`${route}: on phones a small drawing keeps the page short`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto(route);
+    const art = (await page.locator('.wcard [data-idea], .row [data-idea]').first().boundingBox())!;
+    const title = (await page.locator('.wcard .wtitle, .row .row-title').first().boundingBox())!;
+    expect(Math.round(art.width)).toBe(112);
+    expect(title.x).toBeGreaterThan(art.x + art.width);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+}
