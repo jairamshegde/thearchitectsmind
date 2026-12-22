@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import StackGraph from '../components/StackGraph.astro';
+import { stack } from '../lib/stack';
 
 const about = await getEntry('pages', 'about');
 if (!about) throw new Error('Missing src/content/pages/about.md');
@@ -76,7 +76,9 @@ const sentence = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
       <section id="stack">
         <h2>What I build with</h2>
-        <StackGraph />
+        <dl class="about-stack">
+          {stack.map(([area, tools]) => <div><dt>{area}</dt><dd>{tools.join(', ')}</dd></div>)}
+        </dl>
       </section>
 
       {writeAbout && (
@@ -257,6 +259,10 @@ const sentence = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   .about-body :global(h2 + *) { margin-top: 20px; }
   .about-body :global(.anchor) { display: none; }
   .about-main h2 + .about-copy { margin-top: 20px; }
+  .about-stack { margin: 20px 0 0; border-top: 2px solid var(--ink); }
+  .about-stack div { display: grid; grid-template-columns: 176px 1fr; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.5; }
+  .about-stack dt { font-weight: 600; }
+  .about-stack dd { margin: 0; color: var(--body); }
   .about-copy, .about-copy :global(p), .about-copy :global(li) { font-size: 17px; line-height: 1.6; color: var(--body); }
   .about-copy :global(p) { margin: 0 0 1em; }
   .about-copy > :global(:last-child) { margin-bottom: 0; }
@@ -292,6 +298,7 @@ const sentence = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
     .about-side { position: static; margin-bottom: 64px; }
   }
   @media (max-width: 720px) {
+    .about-stack div { grid-template-columns: 1fr; font-size: 16px; }
     .about { padding-top: 40px; padding-bottom: 56px; }
     .about-main > section + section { margin-top: 48px; }
   }

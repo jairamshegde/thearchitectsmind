@@ -36,12 +36,16 @@ describe('/about/', () => {
     ]);
   });
 
-  it('draws the stack graph with one filter button per area, the "Used together" toggle off, and a text list', () => {
-    const stack = p.querySelector('#stack [data-stack]')!;
-    expect(stack.querySelectorAll('.stack-legend button').map((b) => b.text)).toEqual(['Web apps', 'Agents', 'Retrieval', 'Models', 'Evals and tracing', 'Classical ML']);
-    expect(stack.querySelector('.stack-box [data-cross]')?.getAttribute('aria-pressed')).toBe('false');
-    expect(stack.querySelector('canvas')?.getAttribute('role')).toBe('img');
-    expect(stack.querySelectorAll('ul.visually-hidden li')).toHaveLength(6);
+  it('lists the tools by area, evals first', () => {
+    const rows = p.querySelectorAll('#stack dl > div').map((d) => [d.querySelector('dt')!.text, d.querySelector('dd')!.text]);
+    expect(rows).toEqual([
+      ['Evals and tracing', 'Arize Phoenix, DeepEval, Ragas'],
+      ['Agents', 'LangGraph, LangChain'],
+      ['Models', 'OpenAI, DeepSeek, Ollama, Qwen3, Gemma 3'],
+      ['Data', 'Qdrant, PostgreSQL, Redis'],
+      ['Web apps', 'FastAPI, Pydantic, Celery'],
+      ['Classical ML', 'XGBoost, scikit-learn'],
+    ]);
   });
 
   it('hides the salt count behind its link', () => {
