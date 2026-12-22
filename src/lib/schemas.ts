@@ -9,6 +9,8 @@ const optional = <T extends z.ZodType>(schema: T) =>
 
 const date = z.coerce.date();
 const tags = z.array(z.string().min(1)).min(1);
+/** Upload slot for the CMS only; the page shows images from the Markdown body. */
+const bodyImages = optional(z.array(z.string()));
 const flags = { featured: z.boolean().default(false), draft: z.boolean().default(false) };
 
 export const writingSchema = <I extends z.ZodType>(image: ImageFn<I>) =>
@@ -23,6 +25,7 @@ export const writingSchema = <I extends z.ZodType>(image: ImageFn<I>) =>
     series: optional(z.string().min(1)),
     part: optional(z.coerce.number().int().positive()),
     ...flags,
+    bodyImages,
   });
 
 export const seriesSchema = z.object({
@@ -36,6 +39,7 @@ export const noteSchema = z.object({
   tags,
   description: optional(z.string()),
   draft: z.boolean().default(false),
+  bodyImages,
 });
 
 export const projectSchema = <I extends z.ZodType>(image: ImageFn<I>) =>
@@ -53,6 +57,7 @@ export const projectSchema = <I extends z.ZodType>(image: ImageFn<I>) =>
     lessons: optional(z.string()),
     cover: optional(image()),
     ...flags,
+    bodyImages,
   });
 
 export const aboutSchema = <I extends z.ZodType>(image: ImageFn<I>) =>

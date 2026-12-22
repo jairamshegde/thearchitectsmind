@@ -15,6 +15,14 @@ const featured = opt({ name: 'featured', label: 'Featured on the home page', wid
 const draft = opt({ name: 'draft', label: 'Draft (untick to publish)', widget: 'boolean', default: true });
 // Raw first: the rich-text editor cannot make tables and splits each row into its own paragraph.
 const body = (label = 'Body'): CmsField => ({ name: 'body', label, widget: 'markdown', modes: ['raw', 'rich_text'] });
+// Raw mode has no upload box, so body images are uploaded here and linked by file name.
+const bodyImages = opt({
+  name: 'bodyImages',
+  label: 'Body images',
+  widget: 'image',
+  multiple: true,
+  hint: 'Upload here, then write `![alt text](file-name.png "Optional caption")` in the body.',
+});
 const httpUrl = ['^https?://\\S+$', 'Must be a full URL starting with https://'];
 const url = (name: string, label: string): CmsField => str(name, label, { pattern: httpUrl });
 
@@ -87,6 +95,7 @@ export const cmsConfig: {
       opt({ name: 'part', label: 'Part in series', widget: 'number', value_type: 'int', min: 1, hint: 'Required when a series is picked: 1, 2, 3...' }),
       featured,
       draft,
+      bodyImages,
       body(),
     ], editableSlug),
     series,
@@ -96,6 +105,7 @@ export const cmsConfig: {
       tags,
       opt(text('description', 'Description')),
       draft,
+      bodyImages,
       body(),
     ]),
     folder('projects', 'Projects', 'Project', [
@@ -113,6 +123,7 @@ export const cmsConfig: {
       image('cover', 'Cover image (shown in the projects stage)'),
       featured,
       draft,
+      bodyImages,
       body('Approach / Architecture'),
     ]),
     {
