@@ -12,7 +12,7 @@ tags:
   - langgraph
   - opentelemetry
 cover: pheonix_observability.png
-series: arize-phoenix
+series: genai-reliability
 part: 1
 featured: true
 draft: false
