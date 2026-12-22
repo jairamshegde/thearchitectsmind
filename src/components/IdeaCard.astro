@@ -1,0 +1,24 @@
+---
+import IdeaArt from './IdeaArt.astro';
+
+interface Props {
+  id: string;
+  href: string;
+  title: string;
+  meta: string;
+}
+const { id, href, title, meta } = Astro.props;
+---
+<a class="idea" href={href}>
+  <IdeaArt id={id} />
+  <h3>{title}</h3>
+  <span class="idea-meta">{meta}</span>
+</a>
+
+<style>
+  .idea { display: block; }
+  .idea :global(.idea-art) { height: var(--art-h, auto); aspect-ratio: var(--art-ratio, 3 / 2); }
+  h3 { margin-top: 20px; font-size: var(--idea-title, 18px); line-height: 1.2; letter-spacing: -.018em; transition: color .35s var(--ease); }
+  .idea:hover h3 { color: var(--accent-ink); }
+  .idea-meta { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
+</style>

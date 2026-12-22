@@ -64,14 +64,14 @@ const DRAWINGS: Record<string, Recipe> = {
   // A trace is only the spans that share an ID.
   'no-traces-first-lesson-in-llm-observability': { cols: 30, draw: (g) => {
     for (const [x, y] of [[5, 4], [14, 3], [22, 6], [10, 9], [18, 12], [6, 15], [24, 15]]) g.line(x, y, x + 1, y, 'insight');
-    g.noise(0.075, (x, y) => x > 1 && x < 28 && y > 1 && y < 18);
+    g.noise(0.05, (x, y) => x > 1 && x < 28 && y > 1 && y < 18);
   } },
   // Messy data, one checked way through, tidy data.
   'pydantic-validation-part-1': { cols: 42, draw: (g) => {
     g.line(20, 3, 20, 16);
     g.line(20, 9, 20, 10, 'insight');
     for (const x of [25, 29, 33]) g.block(x, 9);
-    g.noise(0.16, (x, y) => x > 4 && x < 17 && y > 2 && y < 17);
+    g.noise(0.24, (x, y) => x > 4 && x < 17 && y > 2 && y < 17);
   } },
   // They look the same and mean different things.
   'phase-0-oop-finally-clicked': small((g) => { g.box(1, 4, 4, 4); g.box(7, 4, 4, 4, 'insight'); }),

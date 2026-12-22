@@ -1,0 +1,25 @@
+---
+import { ideaDrawing } from '../lib/drawings';
+
+interface Props {
+  /** Post id. */
+  id: string;
+}
+const { cols, rows, squares } = ideaDrawing(Astro.props.id);
+---
+<span class="idea-art" data-idea>
+  <svg viewBox={`0 0 ${cols * 10 + 1} ${rows * 10 + 1}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    {squares.map((s) => <rect class={s.kind} x={s.x * 10 + 2} y={s.y * 10 + 2} width="7" height="7" rx="1" style={`--x:${s.dx}px;--y:${s.dy}px;--t:${s.delay}s`} />)}
+  </svg>
+</span>
+
+<style>
+  .idea-art { display: block; overflow: hidden; border-radius: 14px; background: var(--idea-card); }
+  svg { display: block; width: 100%; height: 100%; }
+  rect { transition: transform .9s var(--ease) var(--t), opacity .9s var(--ease) var(--t); }
+  .draw { fill: var(--idea-draw); }
+  .noise { fill: var(--idea-noise); }
+  .insight { fill: var(--idea-insight); }
+  /* scattered; the homepage script adds and removes this */
+  .mix rect { transform: translate(var(--x), var(--y)); opacity: .35; }
+</style>

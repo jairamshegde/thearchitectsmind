@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('keeps a side gutter on phones (hero, sections, contact band)', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('./');
-  for (const sel of ['#hero h1', '#projects h2', '#writing [role="tablist"]', '#contact .band-big']) {
+  for (const sel of ['#hero h1', '#projects h2', '#writing h2', '#contact .band-big']) {
     const box = await page.locator(sel).first().boundingBox();
     expect(box!.x, sel).toBeGreaterThanOrEqual(16);
   }
@@ -158,41 +158,53 @@ test.describe('hero: the full stop is the missing piece', () => {
   });
 });
 
-test('band: Notes tab swaps the list and the link without leaving the page', async ({ page }) => {
-  await page.goto('./');
-  const all = page.locator('#writing a[data-all]');
-  await page.getByRole('tab', { name: 'Notes' }).click();
-  await expect(page.getByRole('tab', { name: 'Notes' })).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('#panel-notes')).toBeVisible();
-  await expect(page.locator('#panel-writing')).toBeHidden();
-  await expect(all).toHaveText('All notes');
-  await expect(all).toHaveAttribute('href', /\/notes\/$/);
-  expect(new URL(page.url()).pathname).toBe('/');
+const scrollThrough = (page: import('@playwright/test').Page) => page.evaluate(async () => {
+  document.documentElement.style.scrollBehavior = 'auto';
+  for (let y = 0; y < document.body.scrollHeight; y += 300) {
+    window.scrollTo(0, y);
+    await new Promise((r) => setTimeout(r, 50));
+  }
 });
 
-test('band: arrow keys move between tabs', async ({ page }) => {
+test('ideas: drawings below the first screen start scattered and settle when scrolled into view', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./');
-  await page.getByRole('tab', { name: 'Writing' }).focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('tab', { name: 'Notes' })).toBeFocused();
-  await expect(page.getByRole('tab', { name: 'Notes' })).toHaveAttribute('aria-selected', 'true');
+  expect(await page.locator('[data-idea].mix').count()).toBeGreaterThan(0);
+  await scrollThrough(page);
+  await expect(page.locator('[data-idea].mix')).toHaveCount(0);
 });
 
-test('band: Notes in the header selects the Notes tab and scrolls to the band on the homepage', async ({ page }) => {
+test('ideas: reduced motion shows finished drawings, never scattered', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  await expect(page.locator('[data-idea].mix')).toHaveCount(0);
+  await page.locator('a.idea').first().hover();
+  await expect(page.locator('[data-idea].mix')).toHaveCount(0);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('ideas: the drawings are finished', async ({ page }) => {
+    await page.goto('./');
+    await expect(page.locator('[data-idea].mix')).toHaveCount(0);
+    await expect(page.locator('#series [data-idea] rect').first()).toHaveCSS('opacity', '1');
+  });
+});
+
+for (const width of [1440, 390]) test(`series: the button sits at the right edge, level with the name at ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto('./');
+  const head = (await page.locator('#series .sec-top').boundingBox())!;
+  const cta = (await page.locator('#series .pill').boundingBox())!;
+  const name = (await page.locator('#series h2').boundingBox())!;
+  expect(Math.abs(cta.x + cta.width - (head.x + head.width))).toBeLessThanOrEqual(1);
+  expect(cta.y).toBeLessThan(name.y + name.height);
+});
+
+test('Notes in the header leaves the homepage for the notes page', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Notes', exact: true }).click();
-  await expect(page.getByRole('tab', { name: 'Notes' })).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('#writing [role="tablist"]')).toBeInViewport();
-  expect(new URL(page.url()).pathname).toBe('/');
-});
-
-test('band: Writing in the header selects Writing after Notes was picked', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('./');
-  await page.getByRole('tab', { name: 'Notes' }).click();
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Writing', exact: true }).click();
-  await expect(page.getByRole('tab', { name: 'Writing' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page).toHaveURL(/\/notes\/$/);
 });
 
 test('about page: the profile column stays put on desktop while the sections scroll', async ({ page }) => {
@@ -247,25 +259,6 @@ test('the footer heading stays still with reduced motion', async ({ page }) => {
   await word.scrollIntoViewIfNeeded();
   await page.waitForTimeout(2500);
   await expect(word).toHaveText('anything');
-});
-
-test('band: the writing list has no rule and spans the full width', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('./');
-  const border = await page.locator('#panel-writing .rows').evaluate((el) => getComputedStyle(el).borderTopWidth);
-  expect(border).toBe('0px');
-  const top = (await page.locator('#writing .sec-top').boundingBox())!;
-  const row = (await page.locator('#panel-writing .row').first().boundingBox())!;
-  expect(Math.abs(row.x - top.x)).toBeLessThanOrEqual(1);
-  expect(row.width).toBeGreaterThanOrEqual(1200);
-});
-
-test('series: the parts list has no rule above Part 1 and gets the wide column', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('./');
-  const parts = page.locator('#series .parts').first();
-  expect(await parts.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('0px');
-  expect((await parts.boundingBox())!.width).toBeGreaterThanOrEqual(780);
 });
 
 test('about page: the stack graph draws, hides an area, and shows "Used together" on demand', async ({ page }) => {

@@ -4,9 +4,9 @@ import { BASE, page } from './helpers';
 describe('home page', () => {
   const home = page('/');
 
-  it('orders sections Hero → Featured series → Writing → Featured project', () => {
+  it('orders sections Hero → Writing → Series → Featured project → Notes', () => {
     const ids = home.querySelectorAll('main > section').map((s) => s.getAttribute('id'));
-    expect(ids).toEqual(['hero', 'series', 'writing', 'projects']);
+    expect(ids).toEqual(['hero', 'writing', 'series', 'projects', 'notes']);
   });
 
   it('shows the two-line title with an accent period, subtitle, a primary button and two links', () => {
@@ -24,18 +24,45 @@ describe('home page', () => {
     expect(links[0].classList.contains('pill-accent')).toBe(true);
   });
 
-  it('features each series that has published parts, with its first parts and a start link', () => {
-    const section = home.querySelector('#series')!;
-    expect(section.querySelector('.sec-top h2')?.text).toBe('Featured series');
+  it('shows up to four latest posts outside the featured series, each with its drawing', () => {
+    const section = home.querySelector('#writing')!;
+    expect(section.querySelector('h2')?.text).toBe('Each idea, drawn once');
+    expect(section.querySelector('.sec-top a')?.text.trim()).toBe('All writing');
     expect(section.querySelector('.sec-top a')?.getAttribute('href')).toBe(`${BASE}/writing/`);
-    const mingraph = section.querySelectorAll('.series').find((s) => s.querySelector('h3')?.text === 'Mingraph')!;
-    expect(mingraph.querySelector('h3 a')?.getAttribute('href')).toBe(`${BASE}/writing/mingraph/`);
-    expect(mingraph.querySelector('.series-meta')?.text).toMatch(/^\d+ parts · \d+ min$/);
-    const parts = mingraph.querySelectorAll('a.part');
-    expect(parts).toHaveLength(4);
-    expect(parts[0].querySelector('.part-n')?.text).toBe('Part 1');
-    expect(mingraph.querySelector('.series-cta')?.getAttribute('href')).toBe(parts[0].getAttribute('href'));
-    expect(mingraph.querySelector('.parts-more a')?.getAttribute('href')).toBe(`${BASE}/writing/mingraph/`);
+    const cards = section.querySelectorAll('a.idea');
+    expect(cards.length).toBeGreaterThan(0);
+    expect(cards.length).toBeLessThanOrEqual(4);
+    for (const card of cards) {
+      expect(card.getAttribute('href')).toMatch(new RegExp(`^${BASE}/writing/`));
+      expect(card.getAttribute('href')).not.toContain('/mingraph/');
+      expect(card.querySelector('h3')?.text).toBeTruthy();
+      expect(card.querySelector('.idea-meta')?.text).toMatch(/^\w{3} \d{1,2}, \d{4} · \d+ min$/);
+    }
+  });
+
+  it('gives a series with enough parts its own section: name, size, a button and its first three parts', () => {
+    const section = home.querySelector('#series')!;
+    expect(section.querySelectorAll('h2').map((h) => h.text)).toEqual(['Mingraph']);
+    expect(section.querySelector('.series-meta')?.text).toMatch(/^\d+ parts · \d+ min$/);
+    const cta = section.querySelector('a.pill')!;
+    expect(cta.text.trim()).toBe('Read the series');
+    expect(cta.getAttribute('href')).toBe(`${BASE}/writing/mingraph/`);
+    const parts = section.querySelectorAll('a.idea');
+    expect(parts).toHaveLength(3);
+    expect(parts[0].getAttribute('href')).toBe(`${BASE}/writing/mingraph/phase-0-oop-finally-clicked/`);
+    for (const p of parts) expect(p.querySelector('.idea-meta')?.text).toMatch(/^\d+ min$/);
+  });
+
+  it('draws every idea as a decorative picture that scales instead of cropping', () => {
+    const cards = home.querySelectorAll('a.idea');
+    expect(cards.length).toBeGreaterThan(3);
+    for (const card of cards) {
+      const svg = card.querySelector('[data-idea] svg')!;
+      expect(svg.getAttribute('aria-hidden')).toBe('true');
+      expect(svg.getAttribute('preserveAspectRatio')).toBe('xMidYMid meet');
+      expect(svg.querySelectorAll('rect').length).toBeGreaterThan(5);
+    }
+    expect(home.querySelectorAll('[data-idea].mix')).toHaveLength(0);
   });
 
   it('draws the pixel field beside the title with a text alternative', () => {
@@ -68,23 +95,15 @@ describe('home page', () => {
     expect(section.toString()).not.toMatch(/[→↗←]/);
   });
 
-  it('lists the latest posts and notes in the Writing and Notes band', () => {
-    const section = home.querySelector('section#writing')!;
-    const rows = section.querySelectorAll('#panel-writing a.row');
-    expect(rows.length).toBeGreaterThan(0);
-    expect(rows.length).toBeLessThanOrEqual(5);
-    for (const row of rows) {
-      expect(row.getAttribute('href')).toMatch(new RegExp(`^${BASE}/writing/`));
-      expect(row.querySelector('.row-time')?.text).toMatch(/\d+ min/);
-    }
-    const cards = section.querySelectorAll('#panel-notes a.note-card');
+  it('ends with the latest notes as cards', () => {
+    const section = home.querySelector('#notes')!;
+    expect(section.querySelector('h2')?.text).toBe('Notes');
+    const all = section.querySelector('.sec-top a');
+    expect(all?.text.trim()).toBe('All notes');
+    expect(all?.getAttribute('href')).toBe(`${BASE}/notes/`);
+    const cards = section.querySelectorAll('a.note-card');
     expect(cards.length).toBeGreaterThan(0);
     expect(cards.length).toBeLessThanOrEqual(3);
-    expect(section.querySelectorAll('.panel-desc')).toHaveLength(0);
     for (const card of cards) expect(card.getAttribute('href')).toMatch(new RegExp(`^${BASE}/notes/[^/]+/$`));
-    const all = section.querySelector('a[data-all]');
-    expect(all?.text.trim()).toBe('All writing');
-    expect(all?.getAttribute('href')).toBe(`${BASE}/writing/`);
-    expect(section.toString()).not.toMatch(/[→↗←]/);
   });
 });

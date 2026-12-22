@@ -63,14 +63,6 @@ test.describe('review fixes', () => {
     expect(boxes).toHaveLength(3);
     for (let i = 1; i < boxes.length; i++) expect(boxes[i].top).toBeGreaterThanOrEqual(boxes[i - 1].bottom);
   });
-
-  test('Cmd/Ctrl-click on the header Notes link leaves the homepage tabs alone', async ({ page, context }) => {
-    await page.goto('./');
-    const opened = context.waitForEvent('page');
-    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Notes', exact: true }).click({ modifiers: ['ControlOrMeta'] });
-    await opened;
-    await expect(page.getByRole('tab', { name: 'Notes' })).toHaveAttribute('aria-selected', 'false');
-  });
 });
 
 for (const route of ['./projects/', './notes/', './writing/']) {
@@ -92,11 +84,11 @@ test('section headings are at most 40px and sections sit closer together at 1440
   await page.goto('./');
   const size = (sel: string) => page.locator(sel).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   expect(await size('#projects .sec-top h2')).toBeLessThanOrEqual(40);
-  expect(await size('#writing [role="tab"]')).toBeLessThanOrEqual(40);
+  expect(await size('#writing h2')).toBeLessThanOrEqual(40);
   const pad = (sel: string, side: string) => page.locator(sel).first().evaluate((el, s) => parseFloat(getComputedStyle(el).getPropertyValue(s)), side);
   expect(await pad('#hero', 'padding-bottom')).toBeLessThanOrEqual(100);
   expect(await pad('#projects', 'padding-bottom')).toBeLessThanOrEqual(104);
-  expect(await pad('#writing > .wrap', 'padding-top')).toBeLessThanOrEqual(92);
+  expect(await pad('#writing', 'padding-top')).toBeLessThanOrEqual(92);
 });
 
 test('writing index: the latest cover leaves the first card of "All posts" above the fold at 1440×900', async ({ page }) => {
