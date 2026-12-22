@@ -126,5 +126,6 @@ Now the terminal asks again after a typo, and the prompt says that a new request
 - **Tracing on the live service.** Phoenix already records every agent, LLM and tool step on my machine. The deployed app doesn't send traces yet.
 - **A separate test set**, with evals that run in CI.
 - **Insights agent** for spending trends, and a **report agent** for monthly summaries. The cover image shows both as planned.
+- **A separate test set**, with DeepEval running the evals in CI. Today's evals use my own scripts.
 
 The [design doc](https://github.com/jairamshegde/expense-compliance-assistant/blob/main/docs/design-doc.md) and [decision records](https://github.com/jairamshegde/expense-compliance-assistant/tree/main/docs/adr) have the details.
