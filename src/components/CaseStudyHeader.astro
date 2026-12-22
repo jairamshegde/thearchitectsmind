@@ -23,8 +23,8 @@ const hasLinks = Boolean(d.links?.repo || d.links?.demo);
       <div>
         <dt>Links</dt>
         <dd class="cs-links">
-          {d.links?.repo && <a href={d.links.repo} rel="noopener">Repository</a>}
-          {d.links?.demo && <a href={d.links.demo} rel="noopener">Live demo</a>}
+          {d.links?.repo && <a href={d.links.repo} target="_blank" rel="noopener">Repository</a>}
+          {d.links?.demo && <a href={d.links.demo} target="_blank" rel="noopener">Live demo</a>}
         </dd>
       </div>
     )}

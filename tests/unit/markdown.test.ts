@@ -11,6 +11,8 @@ import { rehypeMermaid } from '../../src/markdown/rehype-mermaid';
 import { rehypeFigure } from '../../src/markdown/rehype-figure';
 import { rehypeTableWrap } from '../../src/markdown/rehype-table-wrap';
 import { rehypeBaseLinks } from '../../src/markdown/rehype-base-links';
+import { rehypeNewTab } from '../../src/markdown/rehype-new-tab';
+import { renderMarkdown } from '../../src/lib/markdown-text';
 import { rehypeSideImage } from '../../src/markdown/rehype-side-image';
 import { rehypePico } from '../../src/markdown/rehype-pico';
 import { rehypeSummaryBox } from '../../src/markdown/rehype-summary-box';
@@ -118,6 +120,24 @@ describe('rehypeBaseLinks', () => {
 
   it('is a no-op when the site lives at the domain root', () => {
     expect(run('[post](/writing/foo/)', '/')).toContain('href="/writing/foo/"');
+  });
+});
+
+describe.each([
+  ['rehypeNewTab', (md: string) => html(md, rehypeNewTab)],
+  ['renderMarkdown', renderMarkdown],
+])('links in content: %s', (_name, render) => {
+  it('opens links in a new tab', () => {
+    for (const href of ['https://x.com', '/writing/foo/']) {
+      const out = render(`[a](${href})`);
+      expect(out).toContain(`href="${href}"`);
+      expect(out).toContain('target="_blank"');
+      expect(out).toContain('rel="noopener"');
+    }
+  });
+
+  it('keeps in-page jumps and email links in the same tab', () => {
+    expect(render('[a](#top) [b](mailto:a@b.co)')).not.toContain('target=');
   });
 });
 

@@ -12,6 +12,7 @@ import { rehypeFigure } from './src/markdown/rehype-figure';
 import { rehypeSideImage } from './src/markdown/rehype-side-image';
 import { rehypeTableWrap } from './src/markdown/rehype-table-wrap';
 import { rehypeBaseLinks } from './src/markdown/rehype-base-links';
+import { rehypeNewTab } from './src/markdown/rehype-new-tab';
 import { rehypePico } from './src/markdown/rehype-pico';
 import { rehypeSummaryBox } from './src/markdown/rehype-summary-box';
 
@@ -30,6 +31,7 @@ export default defineConfig({
       remarkPlugins: [remarkAlert, remarkReadingTime],
       rehypePlugins: [
         [rehypeBaseLinks, { base: SITE.base }],
+        rehypeNewTab,
         rehypeMermaid,
         rehypeCodeFrame,
         rehypeSideImage, // before rehypeFigure: "left"/"right" titles are layout, not captions
