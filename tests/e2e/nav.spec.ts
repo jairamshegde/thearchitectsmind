@@ -15,13 +15,46 @@ test('Notes in the nav goes straight to the notes index from other pages', async
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 800 } });
 
-  test('keeps only Writing, the theme toggle and Contact in the bar', async ({ page }) => {
+  const LINKS = ['Projects', 'Writing', 'Notes', 'About'];
+
+  test('Menu opens and closes the four page links; Contact and the theme toggle stay in the bar', async ({ page }) => {
     await page.goto('./');
     const nav = page.getByRole('navigation', { name: 'Main' });
-    for (const name of ['Projects', 'Notes', 'About']) await expect(nav.getByRole('link', { name, exact: true })).toBeHidden();
-    await expect(nav.getByRole('link', { name: 'Writing', exact: true })).toBeVisible();
+    const menu = nav.getByRole('button', { name: 'Menu' });
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    for (const name of LINKS) await expect(nav.getByRole('link', { name, exact: true })).toBeHidden();
     await expect(nav.getByRole('link', { name: 'Contact', exact: true })).toBeVisible();
     await expect(page.locator('[data-theme-toggle]')).toBeVisible();
+
+    await menu.click();
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+    for (const name of LINKS) await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await expect(menu).toBeFocused();
+
+    await menu.click();
+    await page.mouse.click(195, 700);
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('a menu link opens its page', async ({ page }) => {
+    await page.goto('./writing/mingraph/phase-0-oop-finally-clicked/');
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    await nav.getByRole('button', { name: 'Menu' }).click();
+    await nav.getByRole('link', { name: 'Notes', exact: true }).click();
+    await expect(page).toHaveURL(/\/notes\/$/);
+  });
+
+  test('a menu left open turns back into the normal bar on a wide window', async ({ page }) => {
+    await page.goto('./');
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    await nav.getByRole('button', { name: 'Menu' }).click();
+    await page.setViewportSize({ width: 1200, height: 800 });
+    await expect(nav.getByRole('button', { name: 'Menu' })).toBeHidden();
+    const tops = await nav.locator('a[data-nav]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+    expect(new Set(tops).size).toBe(1);
   });
 });
 

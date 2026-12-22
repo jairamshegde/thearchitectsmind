@@ -3,10 +3,10 @@ import { withBase } from '../lib/url';
 import ThemeToggle from './ThemeToggle.astro';
 
 const links = [
-  { key: 'projects', label: 'Projects', path: '/projects/', wide: true },
-  { key: 'writing', label: 'Writing', path: '/writing/', wide: false },
-  { key: 'notes', label: 'Notes', path: '/notes/', wide: true },
-  { key: 'about', label: 'About', path: '/about/', wide: true },
+  { key: 'projects', label: 'Projects', path: '/projects/' },
+  { key: 'writing', label: 'Writing', path: '/writing/' },
+  { key: 'notes', label: 'Notes', path: '/notes/' },
+  { key: 'about', label: 'About', path: '/about/' },
 ];
 const here = Astro.url.pathname;
 const isCurrent = (path: string) => here.startsWith(withBase(path));
@@ -15,14 +15,17 @@ const isCurrent = (path: string) => here.startsWith(withBase(path));
   <div class="wrap bar">
     <a class="brand" href={withBase('/')}>Jairam Hegde</a>
     <nav class="nav" aria-label="Main">
-      {links.map((l) => (
-        <a
-          class:list={['ul', { on: isCurrent(l.path), wide: l.wide }]}
-          href={withBase(l.path)}
-          data-nav={l.key}
-          aria-current={isCurrent(l.path) ? 'page' : undefined}
-        >{l.label}</a>
-      ))}
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" data-menu-btn>Menu</button>
+      <div class="links" id="site-menu">
+        {links.map((l) => (
+          <a
+            class:list={['ul', { on: isCurrent(l.path) }]}
+            href={withBase(l.path)}
+            data-nav={l.key}
+            aria-current={isCurrent(l.path) ? 'page' : undefined}
+          >{l.label}</a>
+        ))}
+      </div>
       <ThemeToggle />
       <a class="pill pill-ink contact-pill" href={withBase('/about/#get-in-touch')}>Contact</a>
     </nav>
@@ -42,11 +45,18 @@ const isCurrent = (path: string) => here.startsWith(withBase(path));
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
   .brand { font-family: var(--sans-brand); font-weight: 700; font-size: 19px; letter-spacing: -.02em; white-space: nowrap; }
   .nav { display: flex; align-items: center; gap: 28px; font-size: 16px; font-weight: 500; }
+  .links { display: flex; align-items: center; gap: 28px; }
+  .menu-btn { display: none; }
   .nav .on { background-size: 100% 1px; }
 
   @media (max-width: 720px) {
     .nav { gap: 16px; font-size: 15px; }
-    .nav .wide { display: none; }
+    .menu-btn { display: block; min-height: 44px; padding: 0 4px; border: 0; background: none; font-weight: 500; cursor: pointer; }
+    .links { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 8px var(--pad) 16px; background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .menu-btn[aria-expanded='true'] + .links { display: block; }
+    .links a { display: flex; align-items: center; min-height: 48px; padding: 0; background-image: none; font-size: 18px; }
+    .links a + a { border-top: 1px solid var(--line); }
+    .links .on { color: var(--accent-ink); }
     .bar { padding-top: 14px; padding-bottom: 14px; }
   }
   @media (max-width: 400px) {
@@ -63,5 +73,7 @@ const isCurrent = (path: string) => here.startsWith(withBase(path));
 
 <script>
   import { initHeader } from '../scripts/header';
+  import { initMenu } from '../scripts/menu';
   initHeader();
+  initMenu();
 </script>
