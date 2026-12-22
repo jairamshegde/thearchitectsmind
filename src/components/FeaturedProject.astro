@@ -28,8 +28,8 @@ const meta = links?.repo ? `${date.getUTCFullYear()}, open source` : `${date.get
 
 <style>
   .feat { margin-top: 48px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
-  .feat-media { grid-column: 1 / span 5; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: var(--soft); }
-  .feat-media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .feat-media { grid-column: 1 / span 5; border-radius: 16px; overflow: hidden; background: var(--soft); }
+  .feat-media :global(img) { display: block; width: 100%; height: auto; transition: transform .8s var(--ease); }
   .feat:hover .feat-media :global(img) { transform: scale(1.025); }
   .feat-body { grid-column: 7 / span 6; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
   /* no cover: no empty box, the text takes the row */

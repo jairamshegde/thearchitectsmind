@@ -328,3 +328,21 @@ test('series: a long name does not push a 320px phone sideways', async ({ page }
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+const PROJECT = './projects/case-study-an-expense-assistant-starts-from-policy/';
+for (const [route, sel] of [['./', '.feat-media'], ['./projects/', '.feat-media'], [PROJECT, '.cs-cover']] as const) {
+  for (const width of [1440, 390]) {
+    test(`project cover is shown whole on ${route} at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(route);
+      const img = page.locator(`${sel} img`).first();
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+      const { box, natural } = await page.locator(sel).first().evaluate((el) => {
+        const i = el.querySelector('img')!;
+        return { box: el.clientWidth / el.clientHeight, natural: i.naturalWidth / i.naturalHeight };
+      });
+      expect(Math.abs(box - natural)).toBeLessThan(0.03);
+    });
+  }
+}
