@@ -9,8 +9,8 @@
     "evals",
     "observability"
   ],
-  "footerSub": "Right now I’m building AI agents, RAG pipelines, evals and observability. I’m up for a question, a collaboration, or a plain chit-chat.",
-  "footerImage": "pico-finding.png",
+  "footerSub": "Right now I’m building AI agents, RAG pipelines, evals and observability. I’m up for a question, a collaboration, or a plain conversation.",
+  "email": "devjairamish@gmail.com",
   "socials": [
     {
       "label": "GitHub",
@@ -20,7 +20,8 @@
     },
     {
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/YOUR-PROFILE"
+      "url": "https://www.linkedin.com/in/jairamshegde/",
+      "note": "Lets connect professionally."
     }
   ]
 }
