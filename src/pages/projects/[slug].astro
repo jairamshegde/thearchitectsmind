@@ -15,10 +15,10 @@ interface Props {
 }
 const { project } = Astro.props;
 const { Content, headings } = await render(project);
-const { title, summary, date, role, timeline, stack } = project.data;
+const { title, summary, date, role, timeline, stack, cover } = project.data;
 const full = isCaseStudy(project.data);
 ---
-<ArticleLayout title={title} description={summary} headings={headings} back={{ href: withBase('/projects/'), label: 'Back to projects' }}>
+<ArticleLayout title={title} description={summary} image={cover} headings={headings} back={{ href: withBase('/projects/'), label: 'Back to projects' }}>
   <CaseStudyHeader slot="header" project={project} />
 
   <aside class="cs-facts" slot="rail" aria-label="Project facts">

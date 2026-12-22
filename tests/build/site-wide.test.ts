@@ -1,7 +1,8 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'node-html-parser';
+import { SITE } from '../../src/site.config';
 import { BASE, DIST } from './helpers';
 
 const htmlFiles = (dir: string): string[] =>
@@ -55,6 +56,21 @@ describe('every built page', () => {
       expect(html.querySelectorAll('h1').length, file).toBeGreaterThanOrEqual(1);
       expect(html.querySelector('title')?.text, file).toContain("The Architect's Mind");
     }
+  });
+
+  it('has link preview tags with an absolute image that was built', () => {
+    for (const { file, html } of pages) {
+      const og = (p: string) => html.querySelector(`meta[property="og:${p}"]`)?.getAttribute('content') ?? '';
+      for (const p of ['title', 'description', 'url']) expect(og(p), `${file} og:${p}`).not.toBe('');
+      expect(og('image'), file).toMatch(new RegExp(`^${SITE.url}/.+\\.jpe?g$`));
+      expect(existsSync(join(DIST, decodeURIComponent(new URL(og('image')).pathname).slice(BASE.length))), file).toBe(true);
+    }
+  });
+
+  it('gives a post with a cover its own preview image', () => {
+    const image = (path: string) => pages.find((p) => p.file === path)?.html.querySelector('meta[property="og:image"]')?.getAttribute('content');
+    expect(image('writing/come-out-of-building-spiral/index.html')).toContain('walking-skeleton-cover-image');
+    expect(image('index.html')).toContain('link-preview');
   });
 
   it('has no arrow characters in links or buttons', () => {

@@ -40,7 +40,7 @@ const { title, description, date, tags, cover } = post.data;
 const nextMinutes = next ? ((await render(next)).remarkPluginFrontmatter.minutesRead as number) : 0;
 const seriesName = series ? series.entry.data.title.charAt(0).toUpperCase() + series.entry.data.title.slice(1) : '';
 ---
-<ArticleLayout title={title} description={description} headings={headings} headClass="post-head" tags={tags} back={{ href: withBase('/writing/'), label: 'Back to writing' }}>
+<ArticleLayout title={title} description={description} image={cover} headings={headings} headClass="post-head" tags={tags} back={{ href: withBase('/writing/'), label: 'Back to writing' }}>
   <Fragment slot="header">
     {cover && (
       <figure class="post-cover">

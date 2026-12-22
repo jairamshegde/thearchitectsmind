@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from 'astro';
 // BaseLayout first, so its shared sheets come before the article sheets in the bundle.
 import BaseLayout from './BaseLayout.astro';
 import '../styles/prose.css';
@@ -16,10 +17,12 @@ interface Props {
   headClass?: string;
   /** Shown as a "Tagged" row after the article text. */
   tags?: string[];
+  /** Link preview image, usually the cover. */
+  image?: ImageMetadata;
 }
-const { title, description, headings, back, headClass, tags = [] } = Astro.props;
+const { title, description, headings, back, headClass, tags = [], image } = Astro.props;
 ---
-<BaseLayout title={title} description={description} variant="post">
+<BaseLayout title={title} description={description} image={image} variant="post">
   <div class="progress" aria-hidden="true"><i data-progress></i></div>
   <article class="post-page wrap" data-article>
     <header class:list={['article-head', headClass]}>
