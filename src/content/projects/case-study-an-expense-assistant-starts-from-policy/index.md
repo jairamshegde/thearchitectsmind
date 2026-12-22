@@ -39,6 +39,8 @@ This assistant tells them while they record it, and shows the rule.
 - **How well:** the check found all 33 problem expenses in 371 sample records, with no false alarms. Policy answers cited the right sections for 98% of 47 questions. I tuned on these same cases, so [read the limits](#results).
 - **Status:** live. The first visit can take about a minute, because the free server goes to sleep.
 
+> [!NOTE]
+> Plyvant is a fictional client that I invented for this project. The code, the bugs and the eval results are real.
 
 ## Why I started from the policy
 
@@ -117,8 +119,7 @@ In an early version, I typed `aprove` at the approval prompt. The code treated t
 
 Now the terminal asks again after a typo, and the prompt says that a new request from the user is allowed. This is safe because the approval check in code still runs on every delete.
 
-> [!NOTE]
-> Plyvant is a fictional client that I invented for this project. The code, the bugs and the eval results are real.
+
 
 ## What's next
 
