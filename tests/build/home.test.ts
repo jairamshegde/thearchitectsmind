@@ -26,7 +26,7 @@ describe('home page', () => {
 
   it('shows up to four latest posts outside the featured series, each with its drawing', () => {
     const section = home.querySelector('#writing')!;
-    expect(section.querySelector('h2')?.text).toBe('Each idea, drawn once');
+    expect(section.querySelector('h2')?.text).toBe('Writing');
     expect(section.querySelector('.sec-top a')?.text.trim()).toBe('All writing');
     expect(section.querySelector('.sec-top a')?.getAttribute('href')).toBe(`${BASE}/writing/`);
     const cards = section.querySelectorAll('a.idea');
