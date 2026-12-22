@@ -57,6 +57,15 @@ export function seriesParts<T extends Post>(posts: T[], series: string): T[] {
   return parts;
 }
 
+/** A series gets its own homepage section once it has this many published parts. */
+export const FEATURED_PARTS = 3;
+
+/** The newest n posts, leaving out those in a series that has its own section. */
+export function latestOutsideSeries<T extends Entry & Post>(posts: T[], n: number): T[] {
+  const featured = (p: T) => p.data.series !== undefined && posts.filter((q) => q.data.series === p.data.series).length >= FEATURED_PARTS;
+  return posts.filter((p) => !featured(p)).sort(byDateDesc).slice(0, n);
+}
+
 export const isCaseStudy = (d: { problem?: string; outcome?: string }): boolean => Boolean(d.problem?.trim() || d.outcome?.trim());
 
 /** The n most-used tags, most used first; ties sort alphabetically. */

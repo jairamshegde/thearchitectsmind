@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { byDateDesc, groupByMonth, groupByYear, isCaseStudy, isVisible, neighbours, pickHome, postPath, seriesParts, topTags } from '../../src/lib/content';
+import { byDateDesc, groupByMonth, groupByYear, isCaseStudy, isVisible, latestOutsideSeries, neighbours, pickHome, postPath, seriesParts, topTags } from '../../src/lib/content';
 
 const e = (date: string, extra: { draft?: boolean; featured?: boolean; id?: string } = {}) => ({
   id: extra.id ?? date,
@@ -35,6 +35,23 @@ describe('pickHome', () => {
   it('returns fewer items when there are not enough, and [] for none', () => {
     expect(pickHome([e('2026-01-01')], 3)).toHaveLength(1);
     expect(pickHome([], 3)).toEqual([]);
+  });
+});
+
+describe('latestOutsideSeries', () => {
+  const p = (id: string, date: string, series?: string) => ({ id, data: { date: new Date(date), series } });
+  const posts = [
+    p('a', '2026-01-01'), p('c', '2026-03-01'), p('b', '2026-02-01'),
+    p('m1', '2026-05-01', 'big'), p('m2', '2026-05-02', 'big'), p('m3', '2026-05-03', 'big'),
+    p('s1', '2026-04-01', 'small'),
+  ];
+
+  it('leaves out series with 3 or more posts and keeps smaller ones, newest first', () => {
+    expect(latestOutsideSeries(posts, 9).map((x) => x.id)).toEqual(['s1', 'c', 'b', 'a']);
+  });
+
+  it('caps the list at n', () => {
+    expect(latestOutsideSeries(posts, 2).map((x) => x.id)).toEqual(['s1', 'c']);
   });
 });
 
