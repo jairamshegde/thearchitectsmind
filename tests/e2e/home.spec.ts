@@ -346,3 +346,15 @@ for (const [route, sel] of [['./', '.feat-media'], ['./projects/', '.feat-media'
     });
   }
 }
+
+test('series page: a drawing stays visible while its row is hovered', async ({ page }) => {
+  await page.goto('./writing/mingraph/');
+  const art = page.locator('.row [data-idea]').last();
+  await art.scrollIntoViewIfNeeded();
+  await art.hover({ force: true });
+  const onTop = await art.evaluate((el) => {
+    const b = el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2));
+  });
+  expect(onTop).toBe(true);
+});
