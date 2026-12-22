@@ -26,7 +26,7 @@ bodyImages:
   - flow.gif
 ---
 
-A $75 dinner in London is within Plyvant's expense policy. Add a glass of wine and it isn't. Today, employees find that out when finance rejects the expense.
+A $75 dinner in London is within **Plyvant's** expense policy. Add a glass of wine and it isn't. Today, employees find that out when finance rejects the expense.
 
 This assistant tells them while they record it, and shows the rule.
 
@@ -39,7 +39,6 @@ This assistant tells them while they record it, and shows the rule.
 - **How well:** the check found all 33 problem expenses in 371 sample records, with no false alarms. Policy answers cited the right sections for 98% of 47 questions. I tuned on these same cases, so [read the limits](#results).
 - **Status:** live. The first visit can take about a minute, because the free server goes to sleep.
 
-> Plyvant is a fictional client that I invented for this project. The code, the bugs and the eval results are real.
 
 ## Why I started from the policy
 
@@ -73,7 +72,7 @@ Policy questions go to a separate **policy agent**, which answers with citations
 
 ### Code decides, the LLM explains
 
-The LLM is good at turning *food at 7am* into `meal: breakfast`. It shouldn't decide if `$75` is over a limit. Code does all the limit checks, totals and duplicate checks, so I can test them exactly.
+The LLM is good at turning **food at 7am** into `meal: breakfast`. It shouldn't decide if `$75` is over a limit. Code does all the limit checks, totals and duplicate checks, so I can test them exactly.
 
 The same rule covers safety. Delete approval is in code, not only in the prompt. The employee's identity comes from the login, so the LLM can't choose whose expenses it opens.
 
@@ -107,7 +106,7 @@ Retrieval often found the dinner limit but missed the table that says which tier
 | Policy warnings that are correct | 90% | 33 of 33 |
 | Agent fills the policy fields correctly | 95% | 140 of 140 |
 | Policy answers cite the right sections | 90% | 98% of 47 |
-| Says "not covered" when the policy has no answer | 100% | 15 of 15 |
+| Says **not covered** when the policy has no answer | 100% | 15 of 15 |
 | Supervisor picks the right agents | 95% | 37 of 38 |
 
 These numbers are optimistic. I used the same cases to improve the prompts and rules, and most results come from one run. A separate test set that the system has never seen is on the roadmap.
@@ -117,6 +116,9 @@ These numbers are optimistic. I used the same cases to improve the prompts and r
 In an early version, I typed `aprove` at the approval prompt. The code treated the typo as a rejection, which was correct. But the tool result told the LLM **do not retry**, and that text stayed in the conversation. When I asked for the delete again, the agent refused more than once. It read one old instruction as a permanent ban.
 
 Now the terminal asks again after a typo, and the prompt says that a new request from the user is allowed. This is safe because the approval check in code still runs on every delete.
+
+> [!NOTE]
+> Plyvant is a fictional client that I invented for this project. The code, the bugs and the eval results are real.
 
 ## What's next
 
