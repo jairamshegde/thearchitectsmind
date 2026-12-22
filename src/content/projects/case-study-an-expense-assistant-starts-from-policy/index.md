@@ -23,7 +23,7 @@ problem: |-
   So the main feature is a policy check that runs when the employee records the expense.
 cover: cover.png
 featured: true
-draft: true
+draft: false
 bodyImages:
   - screenshot.png
   - flow.gif
