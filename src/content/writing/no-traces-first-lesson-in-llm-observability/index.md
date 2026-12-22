@@ -12,6 +12,7 @@ tags:
   - langgraph
   - opentelemetry
 cover: pheonix_observability.png
+series: genai-reliability
 part: 1
 featured: true
 draft: false
