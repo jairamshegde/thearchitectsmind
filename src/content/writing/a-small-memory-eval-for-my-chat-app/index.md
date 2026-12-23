@@ -17,6 +17,7 @@ bodyImages:
   - outcomes.png
   - prompt-fix.png
   - position.png
+  - length.png
 ---
 
 I spent 20 to 30 days learning about LLM evals and observability. I read blogs, watched video tutorials, ran my own experiments and chatted with LLMs. I picked up some pieces. I knew what Arize Phoenix was for, and I knew the basics of evals. I also knew that you have to be careful with old metrics like recall and precision when a model writes free text. But I hadn't built one small thing that worked from start to finish.
@@ -62,17 +63,19 @@ I also asked all 15 questions with no chat history. Ten of them have lookalikes.
 
 I ran two models with thinking off. Qwen 3.5 4B ran on my laptop, and DeepSeek V4 Flash ran through its API.
 
-First I looked at chat length:
+I looked at two things: how long the chat was, and where the fact was in it.
 
-| Chat length | Qwen recalled | DeepSeek recalled |
-|---|---|---|
-| Short, about 2,400 tokens | 76% | 88% |
-| Medium, about 8,500 tokens | 60% | 81% |
-| Long, about 33,000 tokens | 66% | 82% |
+### Does a longer chat make it worse?
 
-I expected each longer chat to do worse. That didn't happen. Both models did best in the short chats, but the long chats did no worse than the medium ones. Each number comes from 50 questions for Qwen and 100 for DeepSeek, so a gap of a few points may be chance.
+![Facts remembered by chat length. DeepSeek: 88% in short chats, 81% in medium, 82% in long. Qwen: 76%, 60% and 66%](length.png)
 
-Then I looked at where the fact was in the chat. This mattered more:
+*Both models had thinking off. Each bar covers 100 questions for DeepSeek and 50 for Qwen. Token counts are approximate.*
+
+I expected each longer chat to do worse. That didn't happen. Both models did best in the short chats, but the long chats did no worse than the medium ones. A gap of a few points may also be chance.
+
+### Does it matter where the fact is?
+
+"Start" means that the fact was in my first message. "End" means that it was in my last message before the question. The other three positions are in between.
 
 ![Facts remembered by position. DeepSeek: 95% at the start, 75% a quarter in, 78% in the middle, 72% three quarters in, 98% at the end. Qwen: 83%, 60%, 67%, 63%, 63%](position.png)
 
