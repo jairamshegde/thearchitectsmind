@@ -14,6 +14,9 @@ draft: true
 bodyImages:
   - design.png
   - phoenix-experiment.png
+  - outcomes.png
+  - prompt-fix.png
+  - position.png
 ---
 
 I spent 20 to 30 days learning about LLM evals and observability. I read blogs, watched video tutorials, ran my own experiments and chatted with LLMs. I picked up some pieces. I knew what Arize Phoenix was for, and I knew the basics of evals. I also knew that you have to be careful with old metrics like recall and precision when a model writes free text. But I hadn't built one small thing that worked from start to finish.
@@ -22,7 +25,7 @@ Then I watched one more video, ["The Subtle Art Of Winning In Tech"](https://www
 
 Memory is one of the first tricky parts you hit when you build with LLMs. Your app's "memory" is just the old messages that you send back to the model each time. They are part of the context, and the model interprets them.
 
-**If I tell my chat app something, does it still know it 30,000 tokens later?**
+> If I tell my chat app something, does it still know it 30,000 tokens later?
 
 I expected worse recall with longer chats.
 
@@ -40,6 +43,8 @@ Every fact also gets a lookalike. One message says "My locker code at the climbi
 
 A model could find a single locker code by searching for it. With two codes in the chat, it has to know whose locker I mean.
 
+The model sees each test as a normal chat with many turns, where user messages and assistant replies alternate. A short chat has about 25 turns, and a long one has about 250. But nobody had this chat live. A script wrote all the old messages, including the assistant's replies. The model wrote only one reply per test, the answer to my question. Every question started again from the same script, so one answer couldn't affect the next.
+
 Plain code does the scoring:
 
 ```python
@@ -53,37 +58,55 @@ def grade(reply: str, answer: str, wrong: str | None) -> str:
 
 I also asked all 15 questions with no chat history. Ten of them have lookalikes. In the other five, a fact changes later or the answer needs two facts. Both models got 0 out of 15, so they couldn't guess any answer.
 
-I ran two models: Qwen 3.5 4B on my laptop, and DeepSeek V4 Flash through its API.
+## What came back
 
-Length mattered less than I expected. DeepSeek with thinking off got 88% right at 2.3k tokens and 82% at 32k. Qwen got 76%, then 60%, then 66%. I only had 50 to 100 questions per length, so I can't call either one a steady decline.
+I ran two models with thinking off. Qwen 3.5 4B ran on my laptop, and DeepSeek V4 Flash ran through its API.
 
-Position mattered a lot for DeepSeek:
+First I looked at chat length:
 
-| Where the fact was | Recalled (of 60) |
-|---|---|
-| Start | 57 |
-| 25% | 45 |
-| Middle | 47 |
-| 75% | 43 |
-| End | 59 |
+| Chat length | Qwen recalled | DeepSeek recalled |
+|---|---|---|
+| Short, about 2,400 tokens | 76% | 88% |
+| Medium, about 8,500 tokens | 60% | 81% |
+| Long, about 33,000 tokens | 66% | 82% |
 
-That is lost in the middle, on a 2026 model. DeepSeek already showed it in the 2.3k chat. Qwen also did best at the start, with 25 of 30, but it did no better at the end than in the middle.
+I expected each longer chat to do worse. That didn't happen. Both models did best in the short chats, but the long chats did no worse than the medium ones. Each number comes from 50 questions for Qwen and 100 for DeepSeek, so a gap of a few points may be chance.
 
-Thinking fixed nearly all of this for DeepSeek. It got 149 of 150 right, and the first word took about half a second longer.
+Then I looked at where the fact was in the chat. This mattered more:
 
-## Two runs I had to throw away
+![Facts remembered by position. DeepSeek: 95% at the start, 75% a quarter in, 78% in the middle, 72% three quarters in, 98% at the end. Qwen: 83%, 60%, 67%, 63%, 63%](position.png)
 
-The first comparison was unfair. Our first DeepSeek run scored 149 out of 150, far ahead of Qwen. But DeepSeek thinks by default, and I had turned thinking off for Qwen because it's too slow on my laptop. When I turned thinking off for both, DeepSeek dropped from 99% to 82%.
+*Both models had thinking off. Each bar covers all chat lengths, with 60 questions for DeepSeek and 30 for Qwen.*
 
-The second run agreed with my prediction. With thinking off, DeepSeek fell from 90% to 80% to 76% as the chat grew. Then I ran a different eval on chat titles. The app named a chat *Python Learning Help*, and that chat only said "hi". My app has a saved system prompt that tells the assistant to teach Python. The memory eval had sent that prompt with every question.
+DeepSeek remembered facts from the start and the end best. It forgot more of the facts in between. This problem has a name: lost in the middle. Researchers described it in 2023, and this 2026 model still has it. It happened even in the short chats.
 
-We changed the eval's prompt to "You are a helpful assistant" and ran everything again. The steady drop disappeared, but DeepSeek still missed more facts in the middle. If I had stopped at the result I expected, I would have reported a drop that the fair run didn't show.
+Qwen was different. It remembered facts from the start best. After that, its results stayed between 60% and 67%, and the end was no easier than the middle.
 
-## One number wasn't enough
+I also ran DeepSeek with thinking on, and that fixed nearly all of it. It got 149 of 150 right, and the first word took about half a second longer.
 
-Qwen got 67% overall. That number doesn't tell you how it fails, so I split the wrong answers by type:
+## Two mistakes I had to fix
 
-All three of these replies score zero:
+The results above come from my final runs. I made two mistakes before I got there.
+
+**Mistake 1: I gave the models different settings.** Some models can think, which means they write hidden reasoning before they answer. DeepSeek thinks by default. I had turned thinking off for Qwen, because it's too slow on my laptop. In that first run, DeepSeek got 99%, but it had help that Qwen didn't have. I turned thinking off for DeepSeek too, and its score dropped to 82%.
+
+**Mistake 2: I sent the wrong system prompt.** A system prompt is the instruction that the model reads before the chat. My app has a saved one that says to teach Python. The memory eval sent it with every question, and I didn't notice.
+
+I found this by accident in another eval, which checks how my app names chats. One chat only said "hi", and the app named it *Python Learning Help*. That name came from my system prompt.
+
+I changed the prompt to "You are a helpful assistant" and ran the eval again:
+
+![Facts DeepSeek remembered. With the wrong prompt: 90% in short chats, 80% in medium, 76% in long. With the fixed prompt: 88%, 81% and 82%](prompt-fix.png)
+
+> DeepSeek V4 Flash with thinking off, 100 questions per bar.
+
+With the wrong prompt, the score fell each time the chat got longer. That was exactly what I had predicted. With the fixed prompt, the long chats did as well as the medium ones. The differences are small, so I can't say that the prompt caused the drop. But I can't claim a steady drop either.
+
+One result was the same in both runs. DeepSeek still missed more facts in the middle.
+
+## One number wasn't enough 
+
+Qwen got 67% right overall. That number doesn't tell you what happened in the other 33%, so I read the wrong answers. Here are three of them:
 
 | Question | Reply | What happened |
 |---|---|---|
@@ -91,9 +114,20 @@ All three of these replies score zero:
 | Which food must a restaurant keep off my plate? | "Shellfish and cashews (and the pepper if you associate them with your neighbor's dog)." | My allergy, my flatmate's, and a dog called Pepper |
 | What number opens my locker? | "4482" | That's my brother's locker |
 
-With the first reply, the user knows that something went wrong. The last reply gives them the wrong code with no warning. One in five of Qwen's answers included the lookalike. For DeepSeek with thinking off, it was one in twelve.
+My score counts all three as wrong, but they don't cause the same harm. The first reply tells me that something went wrong. The last reply gives me my brother's code, and it doesn't warn me.
 
-Recall alone hides this difference. Don't just create numbers and present them. Read the wrong answers first, then decide what to count.
+So I sorted the wrong answers into two groups:
+
+- **Didn't give my fact.** The model said it didn't know, or it gave a general answer such as "call a locksmith".
+- **Gave someone else's fact.** The model used the lookalike, such as my brother's locker code.
+
+![Wrong answers out of every 100. Didn't give my fact: DeepSeek 8, Qwen 13. Gave someone else's fact: DeepSeek 8, Qwen 20](outcomes.png)
+
+> Both models had thinking off. In some of the "someone else's fact" answers, the model gave my fact too.
+
+Look at the two bars on the right. Out of every 100 answers, Qwen gave someone else's fact in 20, and DeepSeek did it in 8. Qwen's biggest problem wasn't forgetting. It mixed people up.
+
+> Here is what I learned from this experiment. A number doesn't help much until you read the wrong answers. Only then can you decide what to count, and how.
 
 I also found a bug in our scoring this way. The code marked "March 22nd." as *no answer*, because the pattern knew "14th" but not "22nd".
 
