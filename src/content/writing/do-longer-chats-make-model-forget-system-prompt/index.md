@@ -10,6 +10,7 @@ tags:
   - evals
   - deepseek
   - qwen
+cover: cover.png
 series: genai-reliability
 part: 3
 featured: true
