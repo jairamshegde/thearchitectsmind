@@ -139,6 +139,13 @@ describe('/projects/', () => {
 describe('/writing/mingraph/ (series index)', () => {
   const p = page('/writing/mingraph/');
 
+  it('starts with a button back to the writing page', () => {
+    const back = p.querySelector('.page-head-x a.back-link');
+    expect(back?.getAttribute('href')).toBe(`${BASE}/writing/`);
+    expect(back?.text.trim()).toBe('Back to writing');
+    expect(back?.nextElementSibling?.tagName).toBe('H1');
+  });
+
   it('titles the page with the series name and lists every part in order with read time', () => {
     expect(p.querySelector('h1.page-title')?.text.replace(/\s+/g, ' ').trim()).toBe('Mingraph series.');
     expect(p.querySelectorAll('main h2')).toHaveLength(0);

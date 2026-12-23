@@ -5,12 +5,15 @@ interface Props {
   /** The title; an orange period is added after it. */
   title: string;
   intro?: string;
+  /** Parent page, linked above the title. */
+  back?: { href: string; label: string };
   /** The 2px rule that closes the header. Off for pages with nothing under it. */
   rule?: boolean;
 }
-const { lead, title, intro, rule = true } = Astro.props;
+const { lead, title, intro, back, rule = true } = Astro.props;
 ---
 <header class="wrap page-head-x">
+  {back && <a class="back-link" href={back.href}>{back.label}</a>}
   <h1 class="page-title">
     <span class="mask"><span>{lead && <><span class="lead">{lead}</span>{' '}</>}{title}<span class="accent-dot">.</span></span></span>
   </h1>

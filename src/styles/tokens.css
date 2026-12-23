@@ -103,6 +103,10 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; margin: 0; text-
   .mask > span, .fade-up { transform: none; opacity: 1; }
 }
 
+/* "Back to ..." button at the top of articles and series pages */
+.back-link { display: inline-flex; align-items: center; min-height: 36px; margin-bottom: 24px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 999px; font-size: 14px; font-weight: 500; line-height: 1; transition: background-color .3s var(--ease), color .3s var(--ease); }
+.back-link:hover { background: var(--ink); color: var(--bg); }
+
 /* ---------- section header row: heading, a link on the right, a 2px rule ---------- */
 .sec-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; padding-bottom: 22px; border-bottom: 2px solid var(--ink); }
 .sec-top h2 { font-size: clamp(30px, 3.2vw, 40px); line-height: 1; letter-spacing: -.03em; }

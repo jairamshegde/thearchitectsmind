@@ -25,7 +25,7 @@ const name = title.charAt(0).toUpperCase() + title.slice(1);
 const rows = await Promise.all(parts.map(async (post) => ({ post, minutes: (await render(post)).remarkPluginFrontmatter.minutesRead as number })));
 ---
 <BaseLayout title={name} description={description}>
-  <PageHead title={`${name} series`} intro={description} />
+  <PageHead title={`${name} series`} intro={description} back={{ href: withBase('/writing/'), label: 'Back to writing' }} />
   <section class="wrap series-sec">
     {rows.length === 0 ? <p class="empty">First part coming soon.</p> : (
       <ol class="rows">
