@@ -10,11 +10,9 @@ cover: cover.png
 series: genai-reliability
 part: 2
 featured: true
-draft: false
+draft: true
 bodyImages:
   - design.png
-  - heatmaps.png
-  - outcomes.png
   - phoenix-experiment.png
 ---
 
@@ -103,18 +101,17 @@ Recall alone hides this difference. Don't just create numbers and present them. 
 
 I also found a bug in our scoring this way. The code marked "March 22nd." as *no answer*, because the pattern knew "14th" but not "22nd".
 
-## Ollama can drop the start of a chat
+## Sometimes the model never sees your message
 
-I found this one while I checked my setup. Ollama has a context limit, and the default on my 16 GB Mac is 4,096 tokens. My Ollama app had a higher limit in its settings. Yours may still use the default.
+A model can also miss a fact for a simpler reason. The fact never reached it.
 
-I set the limit to 4,096 and sent a chat of about 5,000 tokens with my locker code in the first message:
+Ollama limits how much text a model can read at once. On my 16 GB Mac, the default limit is 4,096 tokens. If the chat is longer than that, Ollama can cut off the oldest messages.
 
-| Model | Tokens it read | Answer |
-|---|---|---|
-| Qwen 3.5 2B (GGUF) | 4,010 | **42** |
-| Qwen 3.5 4B (MLX) | 5,012 | 7319 |
+I tested this with a small model, Qwen 3.5 2B. I put my locker code, 7319, in the first message of a chat with about 5,000 tokens. Then I asked for the code. The model answered "42". Ollama had cut off the first message, and it showed no error.
 
-Ollama cut off the start of the chat and showed no error. The 2B model then made up a number. The MLX version ignored the limit. I ran each model once, so treat this as a warning. To check your own app, compare the prompt tokens in your trace with the number you think you sent.
+This doesn't happen with every model. Qwen 3.5 4B ignored the limit and gave the right code. I tried each model only once, so treat this as a warning.
+
+You can check this in your own app. Look at the prompt tokens in your trace. If that number is lower than the size of your chat, the model didn't see everything.
 
 ## Run it yourself
 
@@ -136,15 +133,16 @@ You can see every question, reply and grade in Phoenix at `localhost:6006`, unde
 
 *Phoenix shows lower averages than this post because it includes the 15 no-history questions, and the models should fail those.*
 
-## What I'd do with this
+## What I haven't tested yet
 
-If your app is deterministic, you don't need this. The same input gives the same output, so write a normal test. Use an eval when the answer is free text and can be wrong in more than one way.
+A script wrote my chats. In a real chat, the model writes every reply, and its own mistakes stay in the history. That could change the results.
 
-Start with ten facts and ten lookalikes, and read every wrong answer yourself.
+I haven't tested a fix in the app either, but the results give me two ideas:
 
-For Pocket GPT, I could trim old messages to keep chats short. I haven't tested that, but I doubt it would be enough. Even in the 2.3k chat, DeepSeek missed about one in five facts from the middle. I'd first test thinking, or move the important facts to the end.
+- **Turn thinking on.** DeepSeek got almost everything right with it, and it added about half a second.
+- **Repeat important facts near the end.** DeepSeek remembered facts from the end best. Qwen didn't, so this may not help every model.
 
-I also wanted to know if the model loses its *instructions* the way it loses facts. I tested that in the [next post](../2-system-prompt/post.md).
+This post is only about facts. A chat app also has to follow its instructions, so I tested that in the [next post](/writing).
 
 
 > [!NOTE]
