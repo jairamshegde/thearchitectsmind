@@ -17,7 +17,7 @@ links:
 role: Solo project
 problem: A chat app can look fine in a demo and still forget facts, ignore its instructions or make things up. You can't see any of that from the chat window.
 featured: false
-draft: true
+draft: false
 bodyImages:
   - chat-to-trace.gif
   - architecture.svg
