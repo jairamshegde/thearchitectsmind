@@ -6,10 +6,11 @@ tags:
   - evals
   - arize-phoenix
   - observability
+cover: cover.png
 series: genai-reliability
 part: 2
 featured: true
-draft: true
+draft: false
 bodyImages:
   - design.png
   - heatmaps.png
