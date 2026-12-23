@@ -14,7 +14,7 @@ describe('/writing/', () => {
     expect(p.querySelector('h1.page-title')?.text.replace(/\s+/g, ' ').trim()).toBe('Writing.');
     expect(p.querySelector('.page-intro')?.text).toBeTruthy();
     expect(p.querySelector('header .page-rule')).not.toBeNull();
-    expect(p.querySelectorAll('main h2').map((h) => h.text)).toEqual(['All posts']);
+    expect(p.querySelectorAll('main h2').map((h) => h.text)).toEqual(['Series', 'Posts']);
   });
 
   it('lists published posts newest first, the latest one large and once', () => {
@@ -25,6 +25,21 @@ describe('/writing/', () => {
     for (const href of hrefs) expect(href).toMatch(new RegExp(`^${BASE}/writing/`));
     const dates = cards.map((c) => Date.parse(c.querySelector('time')!.getAttribute('datetime')!));
     expect(dates).toEqual([...dates].sort((a, b) => b - a));
+  });
+
+  it('links every series with published parts, with its name, description and size', () => {
+    const rows = p.querySelectorAll('a.srow');
+    expect(rows.map((r) => r.getAttribute('href')).sort()).toEqual([`${BASE}/writing/genai-reliability/`, `${BASE}/writing/mingraph/`]);
+    for (const row of rows) {
+      expect(row.querySelectorAll('[data-idea] svg')).toHaveLength(1);
+      expect(row.querySelector('.sname')?.text).toBeTruthy();
+      expect(row.querySelector('.sdesc')?.text).toBeTruthy();
+      expect(row.querySelector('.card-meta')?.text).toMatch(/^(1 part|\d+ parts) \u00b7 \d+ min$/);
+    }
+  });
+
+  it('leaves the parts of a full series out of the posts grid', () => {
+    for (const card of p.querySelectorAll('a.wcard')) expect(card.getAttribute('href')).not.toContain('/mingraph/');
   });
 
   it('shows date and read time on every card, and no series names', () => {

@@ -1,17 +1,38 @@
 ---
-import { render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import IdeaArt from '../../components/IdeaArt.astro';
 import PageHead from '../../components/PageHead.astro';
 import { published } from '../../lib/collections';
-import { postPath } from '../../lib/content';
+import { latestOutsideSeries, postPath, seriesParts } from '../../lib/content';
 import { formatDate } from '../../lib/format';
 import { withBase } from '../../lib/url';
 
 const posts = await Promise.all(
   (await published('writing')).map(async (post) => ({ post, minutes: (await render(post)).remarkPluginFrontmatter.minutesRead as number })),
 );
-const [latest, ...rest] = posts;
+const [latest] = posts;
+const entries = posts.map((p) => p.post);
+
+// Every series with a published part, the most recently updated first.
+const series = (await getCollection('series'))
+  .map((s) => {
+    const own = posts.filter((p) => p.post.data.series === s.id);
+    return {
+      name: s.data.title.charAt(0).toUpperCase() + s.data.title.slice(1),
+      description: s.data.description,
+      href: withBase(`/writing/${s.id}/`),
+      parts: seriesParts(entries, s.id),
+      minutes: own.reduce((sum, p) => sum + p.minutes, 0),
+      updated: Math.max(...own.map((p) => p.post.data.date.getTime())),
+    };
+  })
+  .filter((s) => s.parts.length > 0)
+  .sort((a, b) => b.updated - a.updated);
+
+// Same rule as the homepage: a series with enough parts is listed only as a series.
+const outside = latestOutsideSeries(entries, entries.length);
+const rest = posts.filter((p) => p !== latest && outside.includes(p.post));
 const day = (d: Date) => d.toISOString().slice(0, 10);
 ---
 <BaseLayout title="Writing" description="Long-form writing on building software and AI systems.">
@@ -35,9 +56,29 @@ const day = (d: Date) => d.toISOString().slice(0, 10);
     <p class="wrap empty">First post coming soon.</p>
   )}
 
+  {series.length > 0 && (
+    <section class="wrap idx-sec" aria-labelledby="series-h">
+      <div class="sec-top"><h2 id="series-h">Series</h2></div>
+      <ul class="srows">
+        {series.map((s) => (
+          <li>
+            <a class="srow" href={s.href}>
+              <IdeaArt id={s.parts[0].id} />
+              <span class="sbody">
+                <span class="sname">{s.name}</span>
+                <span class="sdesc">{s.description}</span>
+              </span>
+              <span class="card-meta">{s.parts.length} {s.parts.length === 1 ? 'part' : 'parts'} · {s.minutes} min</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   {rest.length > 0 && (
-    <section class="wrap idx-sec" aria-labelledby="all-h">
-      <div class="sec-top"><h2 id="all-h">All posts</h2></div>
+    <section class="wrap idx-sec" aria-labelledby="posts-h">
+      <div class="sec-top"><h2 id="posts-h">Posts</h2></div>
       <ul class="wgrid">
         {rest.map(({ post, minutes }) => (
           <li>
@@ -68,6 +109,13 @@ const day = (d: Date) => d.toISOString().slice(0, 10);
   .latest-body .pill { margin-top: 6px; font-size: 15px; }
   .latest-card:hover .pill { background: var(--ink); color: var(--bg); }
 
+  .srows { list-style: none; margin: 0; padding: 0; }
+  .srow { display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; gap: 32px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .srow :global(.idea-art) { aspect-ratio: 3 / 2; }
+  .sname { display: block; font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: -.018em; overflow-wrap: anywhere; transition: color .35s var(--ease); }
+  .srow:hover .sname { color: var(--accent-ink); }
+  .sdesc { display: block; margin-top: 8px; max-width: 62ch; font-size: 16px; line-height: 1.5; color: var(--muted); }
+
   .wgrid { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 32px; }
   .wcard { display: block; }
   .wcard :global(.idea-art) { aspect-ratio: 3 / 2; }
@@ -83,6 +131,12 @@ const day = (d: Date) => d.toISOString().slice(0, 10);
   }
   @media (max-width: 720px) {
     .idx-sec { padding-bottom: 44px; }
+    .srow { grid-template-columns: 112px minmax(0, 1fr); gap: 6px 16px; }
+    .srow :global(.idea-art) { grid-row: 1 / 3; border-radius: 10px; }
+    .sbody { align-self: end; }
+    .srow .card-meta { align-self: start; }
+    .sname { font-size: 18px; }
+    .sdesc { display: none; }
     .wgrid { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 24px; }
     .wcard { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; }
     .wcard :global(.idea-art) { border-radius: 10px; }

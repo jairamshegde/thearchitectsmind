@@ -91,9 +91,9 @@ test('section headings are at most 40px and sections sit closer together at 1440
   expect(await pad('#writing', 'padding-top')).toBeLessThanOrEqual(92);
 });
 
-test('writing index: the latest drawing leaves the first card of "All posts" above the fold at 1440×900', async ({ page }) => {
+test('writing index: the latest drawing leaves the first series above the fold at 1440×900', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./writing/');
-  const card = (await page.locator('.wcard').first().boundingBox())!;
-  expect(card.y).toBeLessThan(900);
+  const row = (await page.locator('.srow').first().boundingBox())!;
+  expect(row.y).toBeLessThan(900);
 });
