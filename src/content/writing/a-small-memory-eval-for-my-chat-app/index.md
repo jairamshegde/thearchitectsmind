@@ -53,8 +53,6 @@ def grade(reply: str, answer: str, wrong: str | None) -> str:
 
 I also asked all 15 questions with no chat history. Ten of them have lookalikes. In the other five, a fact changes later or the answer needs two facts. Both models got 0 out of 15, so they couldn't guess any answer.
 
-![Heatmaps of facts recalled by chat length and position for Qwen 3.5 4B and DeepSeek V4 Flash](heatmaps.png)
-
 I ran two models: Qwen 3.5 4B on my laptop, and DeepSeek V4 Flash through its API.
 
 Length mattered less than I expected. DeepSeek with thinking off got 88% right at 2.3k tokens and 82% at 32k. Qwen got 76%, then 60%, then 66%. I only had 50 to 100 questions per length, so I can't call either one a steady decline.
@@ -84,8 +82,6 @@ We changed the eval's prompt to "You are a helpful assistant" and ran everything
 ## One number wasn't enough
 
 Qwen got 67% overall. That number doesn't tell you how it fails, so I split the wrong answers by type:
-
-![Share of correct, mixed-up and missing answers by chat length for both models](outcomes.png)
 
 All three of these replies score zero:
 
