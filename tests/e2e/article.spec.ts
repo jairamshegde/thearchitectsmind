@@ -167,3 +167,8 @@ for (const width of [1440, 390]) {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 }
+
+test('quotes sit just above body size', async ({ page }) => {
+  await page.goto('writing/pydantic-validation-part-1/');
+  await expect(page.locator('.prose blockquote > p').first()).toHaveCSS('font-size', '20px');
+});
