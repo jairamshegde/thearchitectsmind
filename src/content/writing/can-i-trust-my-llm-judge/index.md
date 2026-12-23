@@ -22,7 +22,7 @@ bodyImages:
 
 # My LLM judge cost too much, and I couldn't trust its score
 
-*This is my third post about small evals for my chat app. The first one tests if a model [remembers facts in a long chat](/writing/). The second one tests if it [keeps following its system prompt](/writing/do-longer-chats-make-model-forget-system-prompt).*
+*This is my third post about small evals for my chat app. The first one tests if a model [remembers facts in a long chat](/writing/a-small-memory-eval-for-my-chat-app). The second one tests if it [keeps following its system prompt](/writing/do-longer-chats-make-model-forget-system-prompt).*
 
 My chat app gives each chat a name. I wanted to know if the names were good, so I generated 90 of them and asked a bigger model to grade each one.
 
