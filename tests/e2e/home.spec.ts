@@ -338,3 +338,18 @@ test('series page: a drawing stays visible while its row is hovered', async ({ p
   });
   expect(onTop).toBe(true);
 });
+
+test('notes: a card title turns orange on hover', async ({ page }) => {
+  await page.goto('');
+  const orange = await page.locator('.note-card').first().evaluate((el) => {
+    const probe = el.appendChild(document.createElement('i'));
+    probe.style.color = 'var(--accent-ink)';
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  });
+  const title = page.locator('.note-card .card-title').first();
+  await expect(title).not.toHaveCSS('color', orange);
+  await page.locator('.note-card').first().hover();
+  await expect(title).toHaveCSS('color', orange);
+});
