@@ -168,7 +168,9 @@ for (const width of [1440, 390]) {
   });
 }
 
-test('quotes sit just above body size', async ({ page }) => {
+test('quotes sit just above body size, with no added quote marks', async ({ page }) => {
   await page.goto('writing/pydantic-validation-part-1/');
-  await expect(page.locator('.prose blockquote > p').first()).toHaveCSS('font-size', '20px');
+  const quote = page.locator('.prose blockquote > p').first();
+  await expect(quote).toHaveCSS('font-size', '20px');
+  expect(await quote.evaluate((el) => [getComputedStyle(el, '::before').content, getComputedStyle(el, '::after').content])).toEqual(['none', 'none']);
 });

@@ -74,11 +74,9 @@
 .prose img { display: block; max-width: 100%; height: auto; border-radius: 14px; }
 
 /* Pull quote: the key one-line realisations */
-.prose blockquote:not(.markdown-alert) { margin: 1.8em 0; padding: 0; border: 0; quotes: '“' '”'; }
-.prose blockquote:not(.markdown-alert) > p:first-child::before { content: open-quote; }
-.prose blockquote:not(.markdown-alert) > p:last-child::after { content: close-quote; }
-.prose blockquote:not(.markdown-alert) > p { margin: 0; color: var(--ink); font-family: var(--display); font-size: 20px; font-weight: 500; line-height: 1.45; letter-spacing: -.01em; text-indent: -.42em; }
-.prose blockquote:not(.markdown-alert) > p + p { margin-top: .6em; text-indent: 0; }
+.prose blockquote:not(.markdown-alert) { margin: 1.8em 0; padding: 0 0 0 24px; border: 0; border-left: 3px solid var(--accent); }
+.prose blockquote:not(.markdown-alert) > p { margin: 0; color: var(--ink); font-family: var(--display); font-size: 20px; font-weight: 500; line-height: 1.45; letter-spacing: -.01em; }
+.prose blockquote:not(.markdown-alert) > p + p { margin-top: .6em; }
 
 /* TL;DR and AIDR boxes */
 .prose .box { margin: 0 0 1.6em; padding: 28px 30px; border: 1px solid var(--line); border-radius: 16px; }
