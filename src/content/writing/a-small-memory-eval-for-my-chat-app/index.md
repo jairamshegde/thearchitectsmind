@@ -10,7 +10,7 @@ cover: cover.png
 series: genai-reliability
 part: 2
 featured: true
-draft: true
+draft: false
 bodyImages:
   - design.png
   - phoenix-experiment.png
@@ -69,7 +69,7 @@ I looked at two things: how long the chat was, and where the fact was in it.
 
 ![Facts remembered by chat length. DeepSeek: 88% in short chats, 81% in medium, 82% in long. Qwen: 76%, 60% and 66%](length.png)
 
-*Both models had thinking off. Each bar covers 100 questions for DeepSeek and 50 for Qwen. Token counts are approximate.*
+> Both models had thinking off. Each bar covers 100 questions for DeepSeek and 50 for Qwen. Token counts are approximate.
 
 I expected each longer chat to do worse. That didn't happen. Both models did best in the short chats, but the long chats did no worse than the medium ones. A gap of a few points may also be chance.
 
@@ -79,7 +79,7 @@ I expected each longer chat to do worse. That didn't happen. Both models did bes
 
 ![Facts remembered by position. DeepSeek: 95% at the start, 75% a quarter in, 78% in the middle, 72% three quarters in, 98% at the end. Qwen: 83%, 60%, 67%, 63%, 63%](position.png)
 
-*Both models had thinking off. Each bar covers all chat lengths, with 60 questions for DeepSeek and 30 for Qwen.*
+> Both models had thinking off. Each bar covers all chat lengths, with 60 questions for DeepSeek and 30 for Qwen.
 
 DeepSeek remembered facts from the start and the end best. It forgot more of the facts in between. This problem has a name: lost in the middle. Researchers described it in 2023, and this 2026 model still has it. It happened even in the short chats.
 
@@ -91,9 +91,9 @@ I also ran DeepSeek with thinking on, and that fixed nearly all of it. It got 14
 
 The results above come from my final runs. I made two mistakes before I got there.
 
-**Mistake 1: I gave the models different settings.** Some models can think, which means they write hidden reasoning before they answer. DeepSeek thinks by default. I had turned thinking off for Qwen, because it's too slow on my laptop. In that first run, DeepSeek got 99%, but it had help that Qwen didn't have. I turned thinking off for DeepSeek too, and its score dropped to 82%.
+- **Mistake 1: I gave the models different settings.** Some models can think, which means they write hidden reasoning before they answer. DeepSeek thinks by default. I had turned thinking off for Qwen, because it's too slow on my laptop. In that first run, DeepSeek got 99%, but it had help that Qwen didn't have. I turned thinking off for DeepSeek too, and its score dropped to 82%.
 
-**Mistake 2: I sent the wrong system prompt.** A system prompt is the instruction that the model reads before the chat. My app has a saved one that says to teach Python. The memory eval sent it with every question, and I didn't notice.
+- **Mistake 2: I sent the wrong system prompt.** A system prompt is the instruction that the model reads before the chat. My app has a saved one that says to teach Python. The memory eval sent it with every question, and I didn't notice.
 
 I found this by accident in another eval, which checks how my app names chats. One chat only said "hi", and the app named it *Python Learning Help*. That name came from my system prompt.
 
