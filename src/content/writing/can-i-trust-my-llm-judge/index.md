@@ -121,9 +121,9 @@ Luna only accepts the default temperature, so I can't set it to 0. One or two of
 
 To find out if my new prompt was better, I needed titles that weren't in it. I made 20 new chats and let the app name them. I graded those titles before any judge ran, and marked 11 as good. Then I ran Luna three times with each prompt.
 
-![On the first 20 titles, always saying "good" matches 10 of my labels and GPT-6 Luna matches 15. On the 20 new titles, always saying "good" matches 11 and Luna matches 12. A red line marks my bar of 18, and no bar reaches it](first-20-vs-new-20.png)
+![On the first 20 titles, always saying "good" matches 10 of my labels and GPT-6 Luna matches 15. On the 20 new titles, always saying "good" matches 11 and Luna matches 12. A dashed line marks my bar of 18, and no bar reaches it](first-20-vs-new-20.png)
 
-*The blue bars show Luna's average over six runs, three with each prompt. The red line is the 18 of 20 that I asked for.*
+*The orange bars show Luna's average over six runs, three with each prompt. The dashed line is the 18 of 20 that I asked for.*
 
 On the first 20 titles, Luna beat the lazy judge by about 5. On the new titles, it won by about 1. It never reached my bar of 18. If I had stopped after the first 20 titles, I would have trusted this judge more than I should.
 

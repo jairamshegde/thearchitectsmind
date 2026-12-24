@@ -11,7 +11,7 @@ tags:
   - agents
   - langgraph
   - opentelemetry
-cover: pheonix_observability.png
+cover: cover.png
 series: genai-reliability
 part: 1
 featured: true
