@@ -166,37 +166,12 @@ const scrollThrough = (page: import('@playwright/test').Page) => page.evaluate(a
   }
 });
 
-test('ideas: drawings below the first screen start scattered and settle when scrolled into view', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('./');
-  expect(await page.locator('[data-idea].mix').count()).toBeGreaterThan(0);
-  await scrollThrough(page);
-  await expect(page.locator('[data-idea].mix')).toHaveCount(0);
-});
-
-test('ideas: reduced motion shows finished drawings, never scattered', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('./');
-  await expect(page.locator('[data-idea].mix')).toHaveCount(0);
-  await page.locator('a.idea').first().hover();
-  await expect(page.locator('[data-idea].mix')).toHaveCount(0);
-});
-
-test.describe('without JavaScript', () => {
-  test.use({ javaScriptEnabled: false });
-  test('ideas: the drawings are finished', async ({ page }) => {
-    await page.goto('./');
-    await expect(page.locator('[data-idea].mix')).toHaveCount(0);
-    await expect(page.locator('#series [data-idea] rect').first()).toHaveCSS('opacity', '1');
-  });
-});
-
 for (const width of [1440, 390]) test(`series: the button sits at the right edge, level with the name at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 900 });
   await page.goto('./');
-  const head = (await page.locator('#series .sec-top').boundingBox())!;
-  const cta = (await page.locator('#series .pill').boundingBox())!;
-  const name = (await page.locator('#series h2').boundingBox())!;
+  const head = (await page.locator('#series .sec-top').first().boundingBox())!;
+  const cta = (await page.locator('#series .pill').first().boundingBox())!;
+  const name = (await page.locator('#series h2').first().boundingBox())!;
   expect(Math.abs(cta.x + cta.width - (head.x + head.width))).toBeLessThanOrEqual(1);
   expect(cta.y).toBeLessThan(name.y + name.height);
 });
@@ -280,10 +255,10 @@ test('about page: the salt link reveals the count, and the number flips to pi an
 });
 
 for (const route of ['./writing/', './writing/mingraph/']) {
-  test(`${route}: on phones a small drawing keeps the page short`, async ({ page }) => {
+  test(`${route}: on phones a small cover keeps the page short`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto(route);
-    const art = (await page.locator('.wcard [data-idea], .row [data-idea]').first().boundingBox())!;
+    const art = (await page.locator('.wcard .post-art, .row .post-art').first().boundingBox())!;
     const title = (await page.locator('.wcard .wtitle, .row .row-title').first().boundingBox())!;
     expect(Math.round(art.width)).toBe(112);
     expect(title.x).toBeGreaterThan(art.x + art.width);
@@ -292,19 +267,21 @@ for (const route of ['./writing/', './writing/mingraph/']) {
   });
 }
 
-test('ideas: three cards leave no hole in the second row', async ({ page }) => {
+test('ideas: exactly three cards share one row', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./');
-  await page.locator('#writing .ideas li').nth(3).evaluate((el) => el.remove());
-  const list = (await page.locator('#writing .ideas').boundingBox())!;
-  const last = (await page.locator('#writing .ideas li').last().boundingBox())!;
-  expect(Math.round(last.width)).toBe(Math.round(list.width));
+  await page.locator('#writing .ideas').evaluate((el) => {
+    while (el.children.length > 3) el.lastElementChild!.remove();
+    while (el.children.length < 3) el.append(el.firstElementChild!.cloneNode(true));
+  });
+  const tops = await page.locator('#writing .ideas li').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+  expect(new Set(tops).size).toBe(1);
 });
 
 test('series: a long name does not push a 320px phone sideways', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('./');
-  await page.locator('#series h2').evaluate((el) => { el.textContent = 'Exploring Arize Phoenix: Observability for GenAI Applications'; });
+  await page.locator('#series h2').first().evaluate((el) => { el.textContent = 'Exploring Arize Phoenix: Observability for GenAI Applications'; });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
@@ -327,9 +304,9 @@ for (const [route, sel] of [['./', '.feat-media'], ['./projects/', '.feat-media'
   }
 }
 
-test('series page: a drawing stays visible while its row is hovered', async ({ page }) => {
+test('series page: a cover stays visible while its row is hovered', async ({ page }) => {
   await page.goto('./writing/mingraph/');
-  const art = page.locator('.row [data-idea]').last();
+  const art = page.locator('.row .post-art').last();
   await art.scrollIntoViewIfNeeded();
   await art.hover({ force: true });
   const onTop = await art.evaluate((el) => {

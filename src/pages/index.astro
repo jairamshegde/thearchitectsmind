@@ -13,7 +13,7 @@ import { withBase } from '../lib/url';
 
 const writing = await published('writing');
 const card = async (post: (typeof writing)[number]) => ({
-  id: post.id,
+  cover: post.data.cover,
   href: withBase(postPath(post)),
   title: post.data.title,
   date: post.data.date,
@@ -53,7 +53,7 @@ const [project] = pickHome(await published('projects'), 1);
     </div>
     {latest.length > 0 ? (
       <ul class="ideas">
-        {latest.map((p) => <li><IdeaCard id={p.id} href={p.href} title={p.title} meta={`${formatDate(p.date)} · ${p.minutes} min`} /></li>)}
+        {latest.map((p) => <li><IdeaCard cover={p.cover} href={p.href} title={p.title} meta={`${formatDate(p.date)} · ${p.minutes} min`} /></li>)}
       </ul>
     ) : <p class="empty">First post coming soon.</p>}
   </section>
@@ -83,11 +83,6 @@ const [project] = pickHome(await published('projects'), 1);
   )}
 </BaseLayout>
 
-<script>
-  import { initIdeaArt } from '../scripts/idea-art';
-  initIdeaArt();
-</script>
-
 <style>
   /* every homepage section uses the same rhythm */
   .home-sec { padding-top: 56px; padding-bottom: 56px; }
@@ -95,15 +90,11 @@ const [project] = pickHome(await published('projects'), 1);
   .home-sec :global(.sec-top h2) { font-size: 28px; letter-spacing: -.02em; }
   #writing { padding-top: 24px; }
 
-  /* wide, narrow, narrow, wide */
-  .ideas { --art-h: 352px; --art-ratio: auto; --idea-title: clamp(21px, 2vw, 27px); list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 72px 32px; }
-  .ideas li { grid-column: span 5; }
-  .ideas li:nth-child(4n + 1), .ideas li:nth-child(4n) { grid-column: span 7; }
-  .ideas li:nth-child(3):last-child { grid-column: 1 / -1; }
-  @media (max-width: 1200px) { .ideas { --art-h: 29vw; } }
+  /* two in a row, or three when there are exactly three */
+  .ideas { --idea-title: clamp(21px, 2vw, 27px); list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 32px; }
+  .ideas:has(> li:nth-child(3):last-child) { --idea-title: clamp(19px, 1.7vw, 23px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 900px) {
-    .ideas { --art-h: auto; --art-ratio: 3 / 2; grid-template-columns: minmax(0, 1fr); gap: 48px; }
-    .ideas li:nth-child(n):nth-child(n) { grid-column: auto; }
+    .ideas:is(*, :has(> li:nth-child(3):last-child)) { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   }
   @media (max-width: 720px) {
     #writing { padding-top: 16px; }

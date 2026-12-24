@@ -31,7 +31,7 @@ describe('/writing/', () => {
     const rows = p.querySelectorAll('a.srow');
     expect(rows.map((r) => r.getAttribute('href')).sort()).toEqual([`${BASE}/writing/genai-reliability/`, `${BASE}/writing/mingraph/`]);
     for (const row of rows) {
-      expect(row.querySelectorAll('[data-idea] svg')).toHaveLength(1);
+      expect(row.querySelectorAll('.post-art img')).toHaveLength(1);
       expect(row.querySelector('.sname')?.text).toBeTruthy();
       expect(row.querySelector('.sdesc')?.text).toBeTruthy();
       expect(row.querySelector('.card-meta')?.text).toMatch(/^(1 part|\d+ parts) \u00b7 \d+ min$/);
@@ -52,11 +52,10 @@ describe('/writing/', () => {
     expect(p.querySelector('main')?.toString()).not.toMatch(/[→↗←]/);
   });
 
-  it('shows the idea drawing on every card, with no cover image, description or tag filter', () => {
-    expect(p.querySelectorAll('.latest-media [data-idea] svg')).toHaveLength(1);
-    expect(p.querySelectorAll('.latest-media img')).toHaveLength(0);
+  it('shows the cover on every card, with no description or tag filter', () => {
+    expect(p.querySelectorAll('.latest-media .post-art img')).toHaveLength(1);
     for (const card of p.querySelectorAll('a.wcard')) {
-      expect(card.querySelectorAll('[data-idea] svg')).toHaveLength(1);
+      expect(card.querySelectorAll('.post-art img')).toHaveLength(1);
       expect(card.querySelector('.wtitle')?.text).toBeTruthy();
       expect(card.querySelector('.wdesc')).toBeNull();
     }
@@ -155,8 +154,7 @@ describe('/writing/mingraph/ (series index)', () => {
     expect(rows[0].getAttribute('href')).toBe(`${BASE}/writing/mingraph/phase-0-oop-finally-clicked/`);
     for (const r of rows) {
       expect(r.querySelector('.row-time')?.text).toMatch(/^\d+ min$/);
-      expect(r.querySelectorAll('[data-idea] svg')).toHaveLength(1);
-      expect(r.querySelectorAll('[data-idea] rect.insight').length).toBeGreaterThan(0);
+      expect(r.querySelectorAll('.post-art img')).toHaveLength(1);
     }
   });
 });

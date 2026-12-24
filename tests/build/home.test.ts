@@ -24,7 +24,7 @@ describe('home page', () => {
     expect(links[0].classList.contains('pill-accent')).toBe(true);
   });
 
-  it('shows up to four latest posts outside the featured series, each with its drawing', () => {
+  it('shows up to four latest posts outside the featured series, each with its cover', () => {
     const section = home.querySelector('#writing')!;
     expect(section.querySelector('h2')?.text).toBe('Writing');
     expect(section.querySelector('.sec-top a')?.text.trim()).toBe('All writing');
@@ -41,8 +41,7 @@ describe('home page', () => {
   });
 
   it('gives a series with enough parts its own section: name, size, a button and its first three parts', () => {
-    const section = home.querySelector('#series')!;
-    expect(section.querySelectorAll('h2').map((h) => h.text)).toEqual(['Mingraph']);
+    const section = home.querySelectorAll('#series .series').find((el) => el.querySelector('h2')?.text === 'Mingraph')!;
     expect(section.querySelector('.series-meta')?.text).toMatch(/^\d+ parts · \d+ min$/);
     const cta = section.querySelector('a.pill')!;
     expect(cta.text.trim()).toBe('Read the series');
@@ -53,16 +52,10 @@ describe('home page', () => {
     for (const p of parts) expect(p.querySelector('.idea-meta')?.text).toMatch(/^\d+ min$/);
   });
 
-  it('draws every idea as a decorative picture that scales instead of cropping', () => {
+  it('shows the cover on every card as a decorative picture', () => {
     const cards = home.querySelectorAll('a.idea');
     expect(cards.length).toBeGreaterThan(3);
-    for (const card of cards) {
-      const svg = card.querySelector('[data-idea] svg')!;
-      expect(svg.getAttribute('aria-hidden')).toBe('true');
-      expect(svg.getAttribute('preserveAspectRatio')).toBe('xMidYMid meet');
-      expect(svg.querySelectorAll('rect').length).toBeGreaterThan(5);
-    }
-    expect(home.querySelectorAll('[data-idea].mix')).toHaveLength(0);
+    for (const card of cards) expect(card.querySelector('.post-art img')?.getAttribute('alt')).toBe('');
   });
 
   it('draws the pixel field beside the title with a text alternative', () => {

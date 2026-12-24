@@ -9,7 +9,6 @@
   --px: #C9C9C2; --px-spark: #9E9E97;
   --code-bg: #17171A; --code-ink: #E9E9E4;
   --band-bg: #0E0E0E; --band-ink: #F4F4F1; --band-muted: #A3A39D; --band-line: #2E2E2B;
-  --idea-card: #EFEFEB; --idea-draw: #0E0E0E; --idea-noise: #C9C9C2; --idea-insight: #E5481B;
 
   --display: 'Instrument Sans', Inter, system-ui, sans-serif;
   --sans-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -33,7 +32,6 @@
     --px: #3A3A36; --px-spark: #6E6E68;
     --code-bg: #0B0B0C;
     --band-bg: #1C1C1A; --band-ink: #ECECE6; --band-line: #34342F;
-    --idea-card: #2B2B28; --idea-draw: #EFEFE9; --idea-noise: #575751; --idea-insight: #F25C2E;
     color-scheme: dark;
   }
 }
@@ -44,7 +42,6 @@
   --px: #3A3A36; --px-spark: #6E6E68;
   --code-bg: #0B0B0C;
   --band-bg: #1C1C1A; --band-ink: #ECECE6; --band-line: #34342F;
-  --idea-card: #2B2B28; --idea-draw: #EFEFE9; --idea-noise: #575751; --idea-insight: #F25C2E;
   color-scheme: dark;
 }
 
