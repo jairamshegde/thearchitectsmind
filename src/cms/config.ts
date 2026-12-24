@@ -155,7 +155,6 @@ export const cmsConfig: {
             str('heroLead', 'Hero title, first line (set in grey)'),
             str('heroHeadline', 'Hero title, second line (an orange period is added after it)'),
             str('heroSub', 'Hero subtitle'),
-            opt(text('heroBio', 'Hero bio (two or three sentences under the subtitle)')),
             str('footerStatement', 'Footer heading, the grey start (a topic and an orange period are added after it)'),
             list('footerTopics', 'Footer topics (the heading shows each one once, then rests on "anything")', 'What you are building now, e.g. AI agents, evals'),
             text('footerSub', 'Footer sentence (under the heading)'),

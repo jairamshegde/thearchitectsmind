@@ -17,7 +17,6 @@ describe('home page', () => {
     expect(lines[1].querySelector('.accent-dot')?.text).toBe('.');
     expect(hero.querySelector('h1')?.text.replace(/\s+/g, ' ').trim()).toBe('In search of intuition.');
     expect(hero.querySelector('.hero-sub')?.text).toBe('An AI engineer’s working notes on building reliable agents, designing evals, and shipping AI that survives production.');
-    expect(hero.querySelector('.hero-bio')).toBeNull();
     const links = hero.querySelectorAll('.hero-actions a');
     expect(links.map((a) => a.text.trim())).toEqual(['Read the Writing', 'Projects', 'About']);
     expect(links.map((a) => a.getAttribute('href'))).toEqual([`${BASE}/writing/`, `${BASE}/projects/`, `${BASE}/about/`]);

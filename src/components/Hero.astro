@@ -6,7 +6,7 @@ import { withBase } from '../lib/url';
 
 const settings = await getEntry('settings', 'site');
 if (!settings) throw new Error('Missing src/content/settings/site.json');
-const { heroLead, heroHeadline, heroSub, heroBio } = settings.data;
+const { heroLead, heroHeadline, heroSub } = settings.data;
 // The CMS text is the word; the orange period belongs to the design.
 const headline = heroHeadline.replace(/\.$/, '');
 ---
@@ -18,7 +18,6 @@ const headline = heroHeadline.replace(/\.$/, '');
     </h1>
     <div class="fade-up" style="--d:.55s">
       <p class="hero-sub">{heroSub}</p>
-      {heroBio && <p class="hero-bio">{heroBio}</p>}
     </div>
     <div class="hero-actions fade-up" style="--d:.7s">
       <a class="pill pill-accent" href={withBase('/writing/')}>Read the Writing</a>
@@ -63,7 +62,6 @@ const headline = heroHeadline.replace(/\.$/, '');
   .hero-score { position: absolute; z-index: 3; margin: 0; font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--muted); pointer-events: none; opacity: 0; transition: opacity .3s var(--ease); }
   .hero-score.on { opacity: 1; }
   .hero-sub { margin: 28px 0 0; max-width: 600px; font-family: var(--display); font-size: clamp(20px, 1.8vw, 24px); font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
-  .hero-bio { margin: 18px 0 0; max-width: 520px; font-size: 18px; line-height: 1.5; color: var(--muted); }
   .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
   .hero-more { display: flex; gap: 10px; font-size: 16px; font-weight: 500; color: var(--muted); }
   .hero-more a { color: var(--ink); }

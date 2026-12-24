@@ -76,7 +76,6 @@ export const settingsSchema = z.object({
   heroLead: z.string().min(1),
   heroHeadline: z.string().min(1),
   heroSub: z.string().min(1),
-  heroBio: optional(z.string()),
   footerStatement: z.string().min(1),
   footerTopics: z.array(z.string().min(1)).min(1),
   footerSub: z.string().min(1),
