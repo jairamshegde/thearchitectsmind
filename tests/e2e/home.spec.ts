@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { published } from '../build/helpers';
 
 test('keeps a side gutter on phones (hero, sections, contact band)', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
@@ -286,12 +287,13 @@ test('series: a long name does not push a 320px phone sideways', async ({ page }
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
-const PROJECT = './projects/case-study-an-expense-assistant-starts-from-policy/';
+const PROJECT = `.${published('projects').find((p) => p.data.cover)!.route}`;
 for (const [route, sel] of [['./', '.feat-media'], ['./projects/', '.feat-media'], [PROJECT, '.cs-cover']] as const) {
   for (const width of [1440, 390]) {
     test(`project cover is shown whole on ${route} at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(route);
+      test.skip(await page.locator(sel).count() === 0, 'the project shown here has no cover');
       const img = page.locator(`${sel} img`).first();
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);

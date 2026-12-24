@@ -1,28 +1,36 @@
 import { describe, expect, it } from 'vitest';
-import { BASE, page } from './helpers';
+import { parse } from 'node-html-parser';
+import { renderMarkdown } from '../../src/lib/markdown-text';
+import { BASE, page, published } from './helpers';
 
-// Mingraph is the only project: a case study with a Problem card and Lessons, but no role or timeline.
-const MINGRAPH = 'mingraph-langchain-and-langgraph-building-blocks-rebuilt-from-scratch-to-learn-object-oriented-design-and-design-patterns-in-python.';
+// Projects are edited in the CMS, so each page is checked against its own file, not fixed text.
+const projects = published('projects');
 
-describe('case study', () => {
-  const p = page(`/projects/${MINGRAPH}/`);
+it('has a published project to check', () => {
+  expect(projects.length).toBeGreaterThan(0);
+});
+
+describe.each(projects)('$route', ({ route, data }) => {
+  const p = page(route);
+  const problem = data.problem?.trim();
+  const links = [data.links?.repo, data.links?.demo].filter(Boolean);
 
   it('shows the kicker without a year, the title, and a table of Problem and Links only', () => {
-    expect(p.querySelector('.article-kicker')?.text).toBe('Case study');
-    expect(p.querySelector('h1.article-title')?.text).toMatch(/^Mingraph/);
+    expect(p.querySelector('.article-kicker')?.text).toBe(problem ? 'Case study' : 'Project');
+    expect(p.querySelector('h1.article-title')?.text).toBe(data.title);
     expect(p.querySelector('.article-lead')).toBeNull();
-    const rows = p.querySelectorAll('.article-head dl.cs-table > div');
-    expect(rows.map((r) => r.querySelector('dt')!.text)).toEqual(['Problem', 'Links']);
-    expect(rows[0].querySelector('dd')!.text.trim()).toBeTruthy();
-    expect(rows[1].querySelector('a')?.getAttribute('href')).toBe('https://github.com/jairamshegde/mingraph');
+    const rows = Object.fromEntries(p.querySelectorAll('.article-head dl.cs-table > div').map((r) => [r.querySelector('dt')!.text, r.querySelector('dd')!]));
+    expect(Object.keys(rows)).toEqual([...(problem ? ['Problem'] : []), ...(links.length ? ['Links'] : [])]);
+    if (problem) expect(rows.Problem.text.trim()).toBe(parse(renderMarkdown(problem)).text.trim());
+    if (links.length) expect(rows.Links.querySelectorAll('a').map((a) => a.getAttribute('href'))).toEqual(links);
   });
 
-  it('puts year and stack in the sidebar, one stack item per line', () => {
+  it('puts the facts in the sidebar, one stack item per line', () => {
     const facts = p.querySelector('.article-shell aside.cs-facts')!;
     const items = Object.fromEntries(facts.querySelectorAll('dl > div').map((d) => [d.querySelector('dt')!.text, d.querySelector('dd')!]));
-    expect(Object.keys(items)).toEqual(['Year', 'Stack']);
-    expect(items.Year.text).toBe('2026');
-    expect(items.Stack.querySelectorAll('li').map((li) => li.text)).toEqual(['Python', 'LangChain', 'LangGraph', 'Design patterns']);
+    expect(Object.keys(items)).toEqual(['Year', ...(problem && data.role ? ['Role'] : []), ...(problem && data.timeline ? ['Timeline'] : []), 'Stack']);
+    expect(items.Year.text).toBe(String(new Date(data.date).getUTCFullYear()));
+    expect(items.Stack.querySelectorAll('li').map((li) => li.text)).toEqual(data.stack);
   });
 
   it('drops the old meta grid, the cards and the lessons', () => {

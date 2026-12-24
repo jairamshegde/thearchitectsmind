@@ -1,5 +1,6 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { parseFrontmatter } from '@astrojs/markdown-remark';
 import { parse, type HTMLElement } from 'node-html-parser';
 import { SITE } from '../../src/site.config';
 
@@ -29,4 +30,16 @@ export function page(route: string): HTMLElement {
 /** Raw text of a built file, e.g. raw('/admin/config.yml'). */
 export function raw(route: string): string {
   return readFileSync(fileFor(route), 'utf8');
+}
+
+/** Published entries read from their own files, so tests follow CMS renames and edits. */
+export function published(dir: 'projects' | 'writing') {
+  const root = join(process.cwd(), 'src/content', dir);
+  return readdirSync(root)
+    .filter((id) => existsSync(join(root, id, 'index.md')))
+    .map((id) => {
+      const { frontmatter: data, content } = parseFrontmatter(readFileSync(join(root, id, 'index.md'), 'utf8'));
+      return { route: `/${[dir, data.series, id].filter(Boolean).join('/')}/`, data, content };
+    })
+    .filter((e) => !e.data.draft);
 }

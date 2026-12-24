@@ -1,7 +1,10 @@
 import { expect, test } from '@playwright/test';
+import { published } from '../build/helpers';
 
 // A real series post: 13 sections, code blocks and tables. The sample posts were deleted from the CMS.
 const POST = './writing/mingraph/phase-7-state-pattern-and-agent-loop/';
+// Any case study: it has the facts table.
+const PROJECT = `.${published('projects').find((p) => p.data.problem)!.route}`;
 
 test.describe('desktop', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
@@ -105,7 +108,7 @@ for (const [width, px] of [[1440, '17px'], [390, '16px']] as const) {
   });
 }
 
-for (const route of [POST, './notes/dataclass-slots/', './projects/mingraph-langchain-and-langgraph-building-blocks-rebuilt-from-scratch-to-learn-object-oriented-design-and-design-patterns-in-python./']) {
+for (const route of [POST, './notes/dataclass-slots/', PROJECT]) {
   for (const width of [1440, 390]) {
     test(`${route}: the header lines up with the body text at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
@@ -131,7 +134,7 @@ test('the progress bar stays empty on a note too short to scroll', async ({ page
   expect(scale).toBe(0);
 });
 
-for (const route of [POST, './notes/dataclass-slots/', './projects/mingraph-langchain-and-langgraph-building-blocks-rebuilt-from-scratch-to-learn-object-oriented-design-and-design-patterns-in-python./']) {
+for (const route of [POST, './notes/dataclass-slots/', PROJECT]) {
   test(`${route}: the title is at most 40px at 1440px`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(route);
@@ -151,7 +154,6 @@ test('the back link is an outline pill that fills on hover', async ({ page }) =>
   await expect.poll(async () => (await style()).bg).not.toBe(rest.bg);
 });
 
-const PROJECT = './projects/mingraph-langchain-and-langgraph-building-blocks-rebuilt-from-scratch-to-learn-object-oriented-design-and-design-patterns-in-python./';
 for (const width of [1440, 390]) {
   test(`project: the facts table lines up with the text and the sidebar sits clear of it at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -169,7 +171,8 @@ for (const width of [1440, 390]) {
 }
 
 test('quotes sit just above body size, with no added quote marks', async ({ page }) => {
-  await page.goto('writing/pydantic-validation-part-1/');
+  // any post with a plain quote, not a > [!NOTE] callout
+  await page.goto(`.${published('writing').find((p) => /^\n> (?!\[!)/m.test(p.content))!.route}`);
   const quote = page.locator('.prose blockquote > p').first();
   await expect(quote).toHaveCSS('font-size', '20px');
   expect(await quote.evaluate((el) => [getComputedStyle(el, '::before').content, getComputedStyle(el, '::after').content])).toEqual(['none', 'none']);
