@@ -1,9 +1,7 @@
 ---
 title: Encapsulation, built from an LLM message that can't be wrong
-subheading: 'LangGraph from Scratch, Phase 2: not hidden data, but checks you never have to write twice'
 description: 'LangGraph from Scratch, Phase 2: not hidden data, but checks you never have to write twice'
 date: 2026-10-11
-updated: 2026-10-13
 tags:
   - python
   - oop
@@ -13,7 +11,6 @@ tags:
 cover: phase_2_cover_image.png
 series: mingraph
 part: 3
-featured: false
 draft: false
 ---
 

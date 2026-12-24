@@ -1,9 +1,7 @@
 ---
 title: Learning OOP through the design questions I already ask at work
-subheading: 'LangGraph from Scratch, Phase 0 : Finally Idea of OOPs mindset clicked!'
 description: How the idea behind OOP finally made sense, and how I think about it now
 date: 2026-10-11
-updated: 2026-10-12
 tags:
   - python
   - oops
@@ -11,7 +9,6 @@ tags:
 cover: late_night_coding_session.png
 series: mingraph
 part: 1
-featured: true
 draft: false
 ---
 

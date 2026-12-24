@@ -1,9 +1,7 @@
 ---
 title: Composite and Decorator in a Python LLM pipeline
-subheading: 'LangGraph from Scratch, Phase 5: building Sequence, Branch, Parallel and Retry as steps.'
 description: 'LangGraph from Scratch, Phase 5: building Sequence, Branch, Parallel and Retry as steps.'
 date: 2026-10-11
-updated: 2026-10-13
 tags:
   - python
   - oop
@@ -13,7 +11,6 @@ tags:
 cover: phase_5_cover_imag_new.png
 series: mingraph
 part: 6
-featured: true
 draft: false
 ---
 

@@ -66,4 +66,4 @@ export function latestOutsideSeries<T extends Entry & Post>(posts: T[], n: numbe
   return posts.filter((p) => !featured(p)).sort(byDateDesc).slice(0, n);
 }
 
-export const isCaseStudy = (d: { problem?: string; outcome?: string }): boolean => Boolean(d.problem?.trim() || d.outcome?.trim());
+export const isCaseStudy = (d: { problem?: string }): boolean => Boolean(d.problem?.trim());

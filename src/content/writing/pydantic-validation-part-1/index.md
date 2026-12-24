@@ -9,7 +9,6 @@ tags:
   - agent
   - LLM
 cover: Pydantic Lifecycle Pipeline.png
-featured: true
 draft: false
 ---
 

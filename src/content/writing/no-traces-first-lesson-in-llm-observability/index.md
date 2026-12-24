@@ -14,7 +14,6 @@ tags:
 cover: cover.png
 series: genai-reliability
 part: 1
-featured: true
 draft: false
 ---
 

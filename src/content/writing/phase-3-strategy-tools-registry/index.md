@@ -1,9 +1,7 @@
 ---
 title: Strategy and a tool registry for LLM function calling in Python
-subheading: 'LangGraph from Scratch, Phase 3: polymorphism again, except this time the model picks.'
 description: 'LangGraph from Scratch, Phase 3: polymorphism again, except this time the model picks.'
 date: 2026-10-11
-updated: 2026-10-13
 tags:
   - python
   - oop
@@ -13,7 +11,6 @@ tags:
 cover: phase_3_header_image.png
 series: mingraph
 part: 4
-featured: false
 draft: false
 ---
 

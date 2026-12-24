@@ -1,6 +1,5 @@
 ---
 title: The State and Observer Patterns in a Python Agent Loop
-subheading: 'LangGraph from Scratch, Phase 7: a loop that calls the model and runs tools until it answers, and a way to watch it run.'
 description: 'LangGraph from Scratch, Phase 7: a loop that calls the model and runs tools until it answers, and a way to watch it run.'
 date: 2026-10-11
 tags:
@@ -12,7 +11,6 @@ tags:
 cover: phase_7_cover_image.png
 series: mingraph
 part: 8
-featured: true
 draft: false
 ---
 

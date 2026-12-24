@@ -14,14 +14,11 @@
   "socials": [
     {
       "label": "GitHub",
-      "url": "https://github.com/jairamshegde",
-      "meta": "github.com/jairamshegde",
-      "note": "Where the code lives."
+      "url": "https://github.com/jairamshegde"
     },
     {
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/jairamshegde/",
-      "note": "Lets connect professionally."
+      "url": "https://www.linkedin.com/in/jairamshegde/"
     }
   ]
 }

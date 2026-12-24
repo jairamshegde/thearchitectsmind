@@ -1,6 +1,5 @@
 ---
 title: Dependency Injection and Interface Segregation in a Python RAG Retriever
-subheading: 'LangGraph from Scratch, Phase 6: building the embedder, the vector store and the retriever as three separate pieces.'
 description: 'LangGraph from Scratch, Phase 6: building the embedder, the vector store and the retriever as three separate pieces.'
 date: 2026-10-11
 tags:
@@ -12,7 +11,6 @@ tags:
 cover: phase_6_cover_image.png
 series: mingraph
 part: 7
-featured: true
 draft: false
 ---
 

@@ -11,12 +11,6 @@ describe('writingSchema', () => {
     const r = writingSchema(image).parse(valid);
     expect(r.date).toBeInstanceOf(Date);
     expect(r.draft).toBe(false);
-    expect(r.featured).toBe(false);
-  });
-
-  it('treats a cleared subheading as not set', () => {
-    expect(writingSchema(image).parse({ ...valid, subheading: 'S' }).subheading).toBe('S');
-    expect(writingSchema(image).parse({ ...valid, subheading: '' }).subheading).toBeUndefined();
   });
 
   it('rejects a post without tags', () => {
@@ -24,9 +18,9 @@ describe('writingSchema', () => {
   });
 
   it('treats CMS-emptied optional fields as unset', () => {
-    const r = writingSchema(image).parse({ ...valid, cover: '', updated: null });
+    const r = writingSchema(image).parse({ ...valid, cover: '', series: null });
     expect(r.cover).toBeUndefined();
-    expect(r.updated).toBeUndefined();
+    expect(r.series).toBeUndefined();
   });
   it('accepts an optional series and positive whole part number, unset when the CMS clears them', () => {
     expect(writingSchema(image).parse({ ...valid, series: 'mingraph', part: 3 })).toMatchObject({ series: 'mingraph', part: 3 });
@@ -85,26 +79,24 @@ describe('aboutSchema and settingsSchema', () => {
     expect(r.welcomeNote).toBeUndefined();
   });
 
-  it('parses site settings with mailto links and optional popover text', () => {
-    const r = settingsSchema(image).parse({
-      heroLead: 'L', heroHeadline: 'H', heroSub: 'Sub', heroImage: '', footerStatement: 'F', footerTopics: ['T'], footerSub: 'S', footerImage: '',
-      socials: [{ label: 'Email', url: 'mailto:me@example.com', meta: '', note: '' }],
+  it('parses site settings with mailto links', () => {
+    const r = settingsSchema.parse({
+      heroLead: 'L', heroHeadline: 'H', heroSub: 'Sub', footerStatement: 'F', footerTopics: ['T'], footerSub: 'S',
+      socials: [{ label: 'Email', url: 'mailto:me@example.com' }],
     });
-    expect(r.socials[0].meta).toBeUndefined();
-    expect(r.heroImage).toBeUndefined();
-    expect(r.footerImage).toBeUndefined();
+    expect(r.socials[0].url).toBe('mailto:me@example.com');
     expect(r.email).toBeUndefined();
   });
 
   it('accepts an optional contact email and rejects one that is not an address', () => {
     const base = { heroLead: 'L', heroHeadline: 'H', heroSub: 'Sub', footerStatement: 'F', footerTopics: ['T'], footerSub: 'S', socials: [] };
-    expect(settingsSchema(image).parse({ ...base, email: 'me@example.com' }).email).toBe('me@example.com');
-    expect(() => settingsSchema(image).parse({ ...base, email: 'not-an-email' })).toThrow();
+    expect(settingsSchema.parse({ ...base, email: 'me@example.com' }).email).toBe('me@example.com');
+    expect(() => settingsSchema.parse({ ...base, email: 'not-an-email' })).toThrow();
   });
 
   it('needs at least one footer topic', () => {
     const base = { heroLead: 'L', heroHeadline: 'H', heroSub: 'Sub', footerStatement: 'F', footerSub: 'S', socials: [] };
-    expect(settingsSchema(image).parse({ ...base, footerTopics: ['evals'] }).footerTopics).toEqual(['evals']);
-    expect(() => settingsSchema(image).parse({ ...base, footerTopics: [] })).toThrow();
+    expect(settingsSchema.parse({ ...base, footerTopics: ['evals'] }).footerTopics).toEqual(['evals']);
+    expect(() => settingsSchema.parse({ ...base, footerTopics: [] })).toThrow();
   });
 });

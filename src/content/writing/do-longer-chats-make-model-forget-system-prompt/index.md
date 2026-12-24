@@ -13,7 +13,6 @@ tags:
 cover: cover.png
 series: genai-reliability
 part: 3
-featured: true
 draft: false
 bodyImages:
   - design.png

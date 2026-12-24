@@ -1,6 +1,6 @@
 import { marked } from 'marked';
 
-/** Render short, author-written markdown from frontmatter fields (problem, outcome, intro…). */
+/** Render short, author-written markdown from frontmatter fields (problem, intro…). */
 export function renderMarkdown(src: string | undefined): string {
   if (!src?.trim()) return '';
   const html = marked.parse(src, { async: false, gfm: true }) as string;

@@ -15,7 +15,7 @@ const shapes = {
   notes: noteSchema.shape,
   projects: projectSchema(image).shape,
   about: aboutSchema(image).shape,
-  settings: settingsSchema(image).shape,
+  settings: settingsSchema.shape,
 };
 
 function fieldsFor(name: keyof typeof shapes): CmsField[] {

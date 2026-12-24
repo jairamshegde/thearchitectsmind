@@ -1,9 +1,7 @@
 ---
 title: Template Method and short-term memory for LLM chat in Python
-subheading: 'LangGraph from Scratch, Phase 4: three ways to forget, one set of steps that never changes'
 description: 'LangGraph from Scratch, Phase 4: three ways to forget, one set of steps that never changes'
 date: 2026-10-11
-updated: 2026-10-13
 tags:
   - python
   - oop
@@ -12,7 +10,6 @@ tags:
 cover: phase_4_cover_image.png
 series: mingraph
 part: 5
-featured: false
 draft: false
 ---
 

@@ -11,7 +11,6 @@ date: 2026-10-11
 links:
   repo: https://github.com/jairamshegde/mingraph
 problem: I knew LangChain and LangGraph from their documentation, but not how they worked inside. I could also define every OOP term, and still froze when I had to design something myself.
-lessons: To learn object-oriented design and design patterns in Python.
 cover: Building Blocks of an AI System.png
 featured: true
 draft: false

@@ -83,11 +83,10 @@ describe('neighbours', () => {
 });
 
 describe('isCaseStudy', () => {
-  it('is true when problem or outcome is set', () => {
+  it('is true when problem is set', () => {
     expect(isCaseStudy({ problem: 'x' })).toBe(true);
-    expect(isCaseStudy({ outcome: 'y' })).toBe(true);
     expect(isCaseStudy({})).toBe(false);
-    expect(isCaseStudy({ problem: '  \n', outcome: ' ' })).toBe(false);
+    expect(isCaseStudy({ problem: '  \n' })).toBe(false);
   });
 });
 

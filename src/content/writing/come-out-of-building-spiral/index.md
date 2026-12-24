@@ -8,7 +8,6 @@ tags:
   - building
   - walking-skeleton
 cover: walking-skeleton-cover-image.png
-featured: true
 draft: false
 ---
 

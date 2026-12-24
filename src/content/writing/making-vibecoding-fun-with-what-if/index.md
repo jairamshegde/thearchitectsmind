@@ -10,7 +10,6 @@ tags:
   - skills
   - productivity
 cover: What_if_skill_Developer’s_Thoughtful_Design.png
-featured: true
 draft: false
 ---
 

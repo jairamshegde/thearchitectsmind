@@ -11,7 +11,6 @@ tags:
 cover: cover.png
 series: genai-reliability
 part: 4
-featured: true
 draft: true
 bodyImages:
   - phoenix_judge.png

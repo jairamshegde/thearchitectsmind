@@ -9,7 +9,6 @@ tags:
 cover: cover.png
 series: genai-reliability
 part: 2
-featured: true
 draft: false
 bodyImages:
   - design.png
