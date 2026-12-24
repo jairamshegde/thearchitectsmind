@@ -14,7 +14,7 @@ cover: cover.png
 series: genai-reliability
 part: 3
 featured: true
-draft: true
+draft: false
 bodyImages:
   - design.png
   - rules-by-length.png
