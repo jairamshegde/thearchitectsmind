@@ -111,7 +111,7 @@ Every prompt change meant another 90 calls. I opened one call to see where the t
 
 So I turned thinking off, and the cost fell by more than half. Then I tried a smaller model, GPT-6 Luna, which was cheaper again. I checked both against my 20 labels.
 
-![Cost per 100 titles: $0.12 for DeepSeek V4 Pro, $0.055 with thinking off, $0.0075 for GPT-6 Luna, with similar agreement for all three](images/cost-per-100-titles.png)
+![Cost per 100 titles: $0.12 for DeepSeek V4 Pro, $0.055 with thinking off, $0.0075 for GPT-6 Luna, with similar agreement for all three](cost-per-100-titles.png)
 
 With the new prompt, all three agreed with me about equally often, so I switched to Luna. You pay for the judge again each time you change the prompt or repeat a run.
 
