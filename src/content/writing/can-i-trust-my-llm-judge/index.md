@@ -3,7 +3,7 @@ title: Can I trust my LLM judge?
 description: |-
   I asked one LLM to grade the chat titles that another LLM wrote, then graded 20 of them myself.
   Here is how I checked if I could trust the judge, and how I made it cheaper.
-date: 2026-12-24
+date: 2026-12-25
 tags:
   - llm-as-judge
   - evals
@@ -11,7 +11,7 @@ tags:
 cover: cover.png
 series: genai-reliability
 part: 4
-draft: true
+draft: false
 bodyImages:
   - phoenix_judge.png
   - cost-per-100-titles.png
