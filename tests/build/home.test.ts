@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BASE, page } from './helpers';
+import { BASE, page, published } from './helpers';
 
 describe('home page', () => {
   const home = page('/');
@@ -39,15 +39,15 @@ describe('home page', () => {
     }
   });
 
-  it('gives a series with enough parts its own section: name, size, a button and its first three parts', () => {
+  it('gives a series with enough parts its own section: name, size, a button and its latest three parts, newest first', () => {
     const section = home.querySelectorAll('#series .series').find((el) => el.querySelector('h2')?.text === 'Mingraph')!;
     expect(section.querySelector('.series-meta')?.text).toMatch(/^\d+ parts · \d+ min$/);
     const cta = section.querySelector('a.pill')!;
     expect(cta.text.trim()).toBe('Read the series');
     expect(cta.getAttribute('href')).toBe(`${BASE}/writing/mingraph/`);
     const parts = section.querySelectorAll('a.idea');
-    expect(parts).toHaveLength(3);
-    expect(parts[0].getAttribute('href')).toBe(`${BASE}/writing/mingraph/phase-0-oop-finally-clicked/`);
+    const latest = published('writing').filter((p) => p.data.series === 'mingraph').sort((a, b) => b.data.part - a.data.part).slice(0, 3);
+    expect(parts.map((p) => p.getAttribute('href'))).toEqual(latest.map((p) => `${BASE}${p.route}`));
     for (const p of parts) expect(p.querySelector('.idea-meta')?.text).toMatch(/^\d+ min$/);
   });
 

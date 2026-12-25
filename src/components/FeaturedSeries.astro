@@ -22,7 +22,7 @@ const minutes = parts.reduce((sum, p) => sum + p.minutes, 0);
     <a class="pill pill-outline series-cta" href={href}>Read the series</a>
   </div>
   <ol>
-    {parts.slice(0, 3).map((p) => <li><IdeaCard cover={p.cover} href={p.href} title={p.title} meta={`${p.minutes} min`} /></li>)}
+    {parts.slice(-3).reverse().map((p) => <li><IdeaCard cover={p.cover} href={p.href} title={p.title} meta={`${p.minutes} min`} /></li>)}
   </ol>
 </div>
 
