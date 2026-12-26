@@ -24,19 +24,35 @@ This judge grades answers from my expense assistant. It agreed with 15 of my 16 
 
 ## A different judge
 
-My [expense assistant](/projects/case-study-an-expense-assistant-starts-from-policy) answers questions about a company policy. I had two versions to compare. One gets the [whole policy in its prompt](/writing/measuring-rag/i-built-rag-then-shipped-without-it), and the other searches for the right sections first.
+My [expense assistant](/projects/case-study-an-expense-assistant-starts-from-policy) answers questions about a company policy. I had two versions to compare. One gets the [whole policy in its prompt](/writing/measuring-rag/i-built-rag-then-shipped-without-it), and the other is a RAG pipeline.
 
 I wrote a reference answer for each question. The judge reads the question, my reference and the app's answer, and returns the probability that the answer is correct. 0.50 or more is a pass.
 
 Before I used it, I checked it. I wrote 16 answers, some right and some wrong on purpose, such as an old limit or an invented rule. A lazy judge that always says "correct" would match 7 of them. Mine matched 15.
 
-Then it graded 47 real answers from each version.
-
 ## The same answers, three scores
+
+I ended up with three judges. All three use the same model and the same 0.50 pass mark. They differ in what they see and in the rule they follow:
+
+![What each judge sees. Judge 1: question, reference and answer. Judge 2 adds the policy sections. Judge 3 gets the full question](what-each-judge-sees.png)
+
+| Judge | What it sees | Its rule for extra detail in an answer |
+| --- | --- | --- |
+| 1 | Question, reference, answer | Not allowed, unless the reference has it too |
+| 2 | The same, plus the policy sections | Allowed, if the policy supports it |
+| 3 | The same as judge 2, but follow-up questions are written out in full | Same as judge 2 |
+
+I ran the test like this:
+
+1. Each version of the app answered the same 47 questions once, and I saved the answers.
+2. Judge 1 graded the saved answers. If the app refused to answer, that counted as wrong.
+3. I read what the judge got wrong, changed the judge, and graded the same saved answers again. I did that twice.
+
+The score is the share of the 47 answers that passed.
 
 ![Three judges on the same saved answers. Whole policy: 85%, 98% and 96%. Retrieval: 74%, 83% and 83%](three-scores.png)
 
-> The app's answers are identical in all three runs. Only the judge changed.
+> The app's answers are identical in all three runs, so every change in the score comes from the judge.
 
 The first judge gave the whole-policy version 85%. The citation check, which is plain code, gave it 98%. So I read the answers that the judge had failed.
 
@@ -68,8 +84,6 @@ The first judge had failed it. The second one gave it 0.96.
 The judge saw only the last message. It didn't know what "there" was. With the policy in front of it, "90 or 60, depending on the city" looked perfectly true.
 
 ## Judge 3 gets the full question
-
-![What each judge sees. Judge 1: question, reference and answer. Judge 2 adds the policy sections. Judge 3 gets the full question](what-each-judge-sees.png)
 
 For follow-ups, I now send the judge a full version of the question: "What's the dinner limit in Tokyo?" The Tokyo answer dropped to 0.02.
 
