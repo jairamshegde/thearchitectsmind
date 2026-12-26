@@ -9,7 +9,7 @@ tags:
 cover: cover.png
 series: genai-reliability
 part: 5
-draft: true
+draft: false
 bodyImages:
   - three-scores.png
   - verdicts.png
