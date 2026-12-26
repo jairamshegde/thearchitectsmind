@@ -7,7 +7,7 @@ tags:
   - multi-agent
   - evals
 cover: cover.png
-draft: true
+draft: false
 bodyImages:
   - one-add.png
   - scores.png
