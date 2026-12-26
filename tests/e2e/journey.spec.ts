@@ -41,3 +41,9 @@ test('very short screens: chapters follow each other without sliding', async ({ 
   await page.goto('./journey/');
   expect(await page.locator('.card').first().evaluate((c) => getComputedStyle(c).position)).toBe('static');
 });
+
+test('About links to the design journey', async ({ page }) => {
+  await page.goto('./about/');
+  await page.getByRole('link', { name: 'Design journey' }).click();
+  await expect(page.locator('h1')).toHaveText('Design journey.');
+});
