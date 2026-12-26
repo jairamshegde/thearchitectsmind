@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { published } from '../build/helpers';
 
-const ROUTES = ['./', './writing/', './writing/mingraph/', './writing/mingraph/phase-0-oop-finally-clicked/', './notes/', './notes/dataclass-slots/', './projects/', `.${published('projects')[0].route}`, './about/', './404.html'];
+const ROUTES = ['./', './writing/', './writing/mingraph/', './writing/mingraph/phase-0-oop-finally-clicked/', './notes/', './notes/dataclass-slots/', './projects/', `.${published('projects')[0].route}`, './about/', './journey/', './404.html'];
 
 for (const route of ROUTES) {
   test(`${route}: nothing scrolls sideways at 390px, and the right fonts load`, async ({ page }) => {
