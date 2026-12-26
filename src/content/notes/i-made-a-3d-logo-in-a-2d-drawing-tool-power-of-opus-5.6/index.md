@@ -5,7 +5,7 @@ tags:
   - opus-5-6
   - drawing
   - browser-use
-draft: true
+draft: false
 bodyImages:
   - jh-note-1.png
   - jh-note-2.png
