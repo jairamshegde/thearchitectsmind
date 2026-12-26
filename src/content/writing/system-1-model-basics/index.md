@@ -90,7 +90,7 @@ You choose where "close" starts. Test it on your own examples first, because 0.7
 
 ## Where I use it
 
-My [expense assistant](/projects/case-study-an-expense-assistant-starts-from-policy) uses it for search. It asks "does this passage help to answer the question?" for ten passages at once. That adds about 0.2 seconds. A reasoning model added 1.7 seconds for [the same quality](/writing/re-ranking-is-not-part-of-hybrid-search).
+My [expense assistant](/projects/case-study-an-expense-assistant-starts-from-policy) uses it for search. It asks "does this passage help to answer the question?" for ten passages at once. That adds about 0.2 seconds. A reasoning model added 1.7 seconds for [the same quality](/writing/measuring-rag/hybrid-search-vs-re-ranking).
 
 I also use it in my tests, to [judge if an answer is correct](/writing/genai-reliability/who-checks-the-llm-judge).
 
