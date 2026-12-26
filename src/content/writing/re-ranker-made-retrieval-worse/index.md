@@ -9,7 +9,7 @@ tags:
 cover: cover.png
 series: measuring-rag
 part: 2
-draft: true
+draft: false
 bodyImages:
   - before-after.png
   - laundry-scores.png
