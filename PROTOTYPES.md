@@ -2,6 +2,22 @@
 
 Check out an archived prototype with `git switch -c <name> proto-archive/<slug>`.
 
+## journey: What if the site had a page showing how its design was decided?
+- Status: kept (D), rebuilt on feat/design-journey
+- Branch: archived as tag proto-archive/journey
+- Judged by: a technical manager can follow the reasoning in about two minutes; an engineer starting a blog leaves with something to use
+- Variations: A) timeline, five chapters with one screenshot each  B) decisions, six before/after pairs with Tried, Problem, Chose, Take away  C) the same decisions as a blog post in the 760px column
+- Round 1 pick: A, for the stacking movement. Asked for a clearer message: deliberate decisions that make the blog easier to approach and understand.
+- Round 2: D) stacked timeline; each card slides over the last and leaves its strip, so the strips end up as a summary. Each card states the decision and what got easier.
+- Round 2 verdict: D is good; the double line above the first card and the date/title/orange takeaway row felt off.
+- Round 3: one line above the first card; strip lined up with the card's columns; only the open chapter is in colour.
+- Round 3 verdict: finish approved. Asked about the sliding on small screens.
+- Round 4: phones and tablets slide full-screen cards over each other, without the strip pile.
+- Switcher: `npx astro dev --port 4326` in this worktree, open `/journey/`, bar at the bottom, keys a-d, or `?v=a..d`
+- Picked: D, the stacked timeline, with full-screen cards on small screens.
+- Why: the stacking movement, and each chapter reads as a deliberate decision that made the blog easier to understand.
+- Learned: sticky cards leave together only if the parent is a flow-root and margins offset each strip. Old versions still build from their commits, so real screenshots are cheap to make.
+
 ## hero-surprise: What if the hero's full stop made visitors go "ha, that's new"?
 - Status: kept (C1), shipped on feat/hero-flick-game
 - Branch: archived as tag proto-archive/hero-surprise
