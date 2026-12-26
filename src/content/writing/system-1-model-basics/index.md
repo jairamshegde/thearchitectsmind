@@ -8,7 +8,7 @@ tags:
   - llm-basics
   - openai
 cover: cover.png
-draft: true
+draft: false
 bodyImages:
   - alcohol.png
   - write-or-pick.png
