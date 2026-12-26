@@ -18,7 +18,7 @@ links:
 role: 'Solo project: design, build, deployment'
 timeline: Nov - Dec 2026
 problem: Employees learn the expense rules only when finance rejects their claim. About one in five expenses breaks the policy, and finance spends hours on rejections.
-cover: cover.png
+cover: architecture.png
 featured: true
 draft: false
 bodyImages:
