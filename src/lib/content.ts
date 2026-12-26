@@ -57,10 +57,10 @@ export function seriesParts<T extends Post>(posts: T[], series: string): T[] {
   return parts;
 }
 
-/** A series gets its own homepage section once it has this many published parts. */
+/** A series can have its own homepage section once it has this many published parts. */
 export const FEATURED_PARTS = 3;
 
-/** The newest n posts, leaving out those in a series that has its own section. */
+/** The newest n posts, leaving out those in a series long enough for its own section, ticked for the homepage or not. */
 export function latestOutsideSeries<T extends Entry & Post>(posts: T[], n: number): T[] {
   const featured = (p: T) => p.data.series !== undefined && posts.filter((q) => q.data.series === p.data.series).length >= FEATURED_PARTS;
   return posts.filter((p) => !featured(p)).sort(byDateDesc).slice(0, n);

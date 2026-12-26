@@ -22,10 +22,10 @@ const card = async (post: (typeof writing)[number]) => ({
 
 const latest = await Promise.all(latestOutsideSeries(writing, 4).map(card));
 
-// Every series with enough published parts, the most recently updated first.
+// Every series ticked for the home page with enough published parts, the most recently updated first.
 const series = (
   await Promise.all(
-    (await getCollection('series')).map(async (s) => ({
+    (await getCollection('series', (s) => s.data.featured)).map(async (s) => ({
       name: s.data.title.charAt(0).toUpperCase() + s.data.title.slice(1),
       href: withBase(`/writing/${s.id}/`),
       parts: await Promise.all(seriesParts(writing, s.id).map(card)),
