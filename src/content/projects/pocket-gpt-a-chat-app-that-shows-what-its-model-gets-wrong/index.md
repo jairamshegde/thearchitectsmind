@@ -1,8 +1,6 @@
 ---
 title: 'Pocket GPT: a chat app that shows what its model gets wrong'
-summary: |-
-  A self-hosted chat app for local and cloud models. It traces every reply, so you can open the exact prompt behind a bad answer.
-    Three small evals run on the app's own code and measure what the model forgets, ignores or gets wrong.
+summary: A self-hosted chat app for local and cloud models. It traces every reply, so you can open the exact prompt behind a bad answer. Three small evals run on the app's own code and measure what the model forgets, ignores or gets wrong.
 stack:
   - python
   - fastapi
@@ -16,6 +14,7 @@ links:
   repo: https://github.com/jairamshegde/pocket-gpt
 role: Solo project
 problem: A chat app can look fine in a demo and still forget facts, ignore its instructions or make things up. You can't see any of that from the chat window.
+cover: cover.png
 featured: false
 draft: false
 bodyImages:
