@@ -9,7 +9,7 @@ tags:
 cover: cover.png
 series: measuring-rag
 part: 3
-draft: true
+draft: false
 bodyImages:
   - cost-crossover.png
   - missing-tier-table.png
@@ -108,7 +108,7 @@ Retrieval is still in the code, behind a setting. If the policy grows, I'll run 
 
 ## Before you trust these numbers
 
-I ran each setup once, on one short document. I also wrote the questions and tuned the app on some of them, so a fresh set would probably score lower. And the judge is another LLM, which is [a story of its own](/writing/who-checks-the-judge).
+I ran each setup once, on one short document. I also wrote the questions and tuned the app on some of them, so a fresh set would probably score lower. And the judge is another LLM, which is [a story of its own](/writing/measuring-rag/who-checks-the-judge).
 
 > [!NOTE]
 > Setup: `gpt-6-luna` for answers, `text-embedding-3-small` for search, Decisions API for re-ranking, December 2026. Costs use OpenAI's list prices on 25 December 2026. The [decision record](https://github.com/jairamshegde/expense-compliance-assistant/blob/main/docs/adr/0003-retrieval-design.md) shows higher costs because I wrote it with different prices. The order is the same. The company and its policy are fictional.
