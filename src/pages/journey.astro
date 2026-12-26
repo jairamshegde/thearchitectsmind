@@ -1,0 +1,118 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import { withBase } from '../lib/url';
+import playfulStart from '../assets/journey/playful-start.png';
+import simpleSystems from '../assets/journey/simple-systems.png';
+import intuition from '../assets/journey/intuition.png';
+import reading from '../assets/journey/reading.png';
+import writingIndex from '../assets/journey/writing-index.png';
+
+// The screenshots are the real site, rebuilt from its commits at each point.
+const steps = [
+  { when: 'Oct 3 to 12', name: 'Put everything in', gain: 'A lot to take in', shot: playfulStart,
+    decision: 'I published early, with everything I liked on the page.',
+    why: 'A penguin, handwritten notes, a code editor, a wall of tool logos. It had character, but a new visitor had to work out where to look.' },
+  { when: 'Oct 23 to Nov 5', name: 'Say one thing', gain: 'Easier to recognise', shot: simpleSystems,
+    decision: 'I turned down a clean redesign because it could have been anyone’s.',
+    why: 'Taking things away had left a template. So I put one idea in the middle of the page, a messy pile becoming a simple system, and let it speak.' },
+  { when: 'Nov 8 to 12', name: 'Name the purpose', gain: 'Easier to understand', shot: intuition,
+    decision: 'I changed the first line from what I do to what this blog is for.',
+    why: '“In search of intuition” tells you what to expect. One colour marks what matters, and the busy artwork is gone.' },
+  { when: 'Nov 23 to 27', name: 'Make room for reading', gain: 'Easier to read', shot: reading,
+    decision: 'I gave up the wide page I had defended twice.',
+    why: 'I compared five text widths on real posts and a narrower one won. The title got smaller, the extra details went, and everything now sits in one column.' },
+  { when: 'Dec 22 to 25', name: 'Answer at a glance', gain: 'Easier to find your way', shot: writingIndex,
+    decision: 'I replaced clever things with plain ones, even the ones I enjoyed building.',
+    why: 'An interactive graph of my tools became a short list. Hand-coded drawings became covers. Posts that belong together now sit together.' },
+];
+const intro = 'I started with everything I liked. Each big change since then was a deliberate decision to make this blog easier to approach, read and understand.';
+---
+<BaseLayout title="Design journey" description={intro}>
+  <div class="journey">
+    <PageHead title="Design journey" intro={intro} back={{ href: withBase('/about/'), label: 'Back to about' }} />
+
+    <div class="wrap chapters">
+      <div class="stack" style={`--n:${steps.length}`}>
+        {steps.map((c, i) => (
+          <>
+            <span class="mark" id={`step-${i + 1}`} style={`--i:${i}`}></span>
+            <section class:list={['card', { on: i === 0 }]} style={`--i:${i}`}>
+              <h2><a class="strip" href={`#step-${i + 1}`}><span class="name">{c.name}</span> <span class="gain">{c.gain}</span> <span class="when">{c.when}</span></a></h2>
+              <div class="card-body">
+                <div class="card-text"><p class="decision">{c.decision}</p><p>{c.why}</p></div>
+                <Image src={c.shot} alt={`The site at this point: ${c.name}`} widths={[480, 720, 1100, 1440]} sizes="(max-width: 1100px) 100vw, 860px" loading={i === 0 ? 'eager' : 'lazy'} />
+              </div>
+            </section>
+          </>
+        ))}
+      </div>
+      <p class="closing">The question behind each change stayed the same: will this make it easier for someone to understand?</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  // The open chapter is the last card that has reached the upper half of the window.
+  const cards = [...document.querySelectorAll<HTMLElement>('.card')];
+  const mark = () => {
+    const open = Math.max(0, cards.filter((c) => c.getBoundingClientRect().top < innerHeight / 2).length - 1);
+    cards.forEach((c, i) => c.classList.toggle('on', i === open));
+  };
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+</script>
+
+<style>
+  /* Stacked timeline: each card sticks one strip lower than the last, so the strips pile up into a summary. */
+  .stack { display: flow-root; --top: 84px; --strip: 48px; --dwell: 38vh; }
+  .card { background: var(--bg); }
+  .card h2 { font-size: 20px; line-height: 1; letter-spacing: -.01em; }
+  /* Same columns as the card below: name over the text, gain over the screenshot, date at the edge.
+     Only the open chapter is in full colour; the ones behind it go quiet. */
+  .strip { display: grid; grid-template-columns: 4fr 8fr; column-gap: 48px; align-items: baseline; height: var(--strip); padding-top: 14px; border-top: 1px solid var(--line); position: relative; }
+  .card:first-of-type .strip { border-top-color: transparent; }
+  .strip span { transition: color .3s var(--ease); }
+  .name, .gain { color: var(--muted); }
+  .gain, .when { font-family: var(--sans); font-size: 16px; font-weight: 500; letter-spacing: 0; }
+  .when { position: absolute; right: 0; top: 16px; font-size: 14px; font-weight: 400; color: var(--muted); }
+  .strip:hover .name, .card.on .name { color: var(--ink); }
+  .card.on .gain { color: var(--accent-ink); }
+  .journey :global(.page-rule) { margin-top: 32px; }
+  .chapters { padding-top: 4px; padding-bottom: 120px; }
+  .card-body { display: grid; grid-template-columns: 4fr 8fr; gap: 48px; padding: 16px 0 24px; }
+  .card-body :global(img) { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 8px; }
+  .card-text p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--body); }
+  .card-text .decision { margin-bottom: 16px; font-family: var(--display); font-size: clamp(22px, 2vw, 28px); font-weight: 600; line-height: 1.25; letter-spacing: -.015em; color: var(--ink); }
+  .closing { margin: 0; max-width: 24ch; font-family: var(--display); font-size: clamp(28px, 3.2vw, 44px); font-weight: 600; line-height: 1.15; letter-spacing: -.025em; }
+  .mark { display: block; }
+  @media (min-width: 1101px) and (min-height: 700px) {
+    .mark { scroll-margin-top: calc(var(--top) + var(--i) * var(--strip) - 96px); /* html already pads 96px */ }
+    /* the extra margin lets every card leave together at the end */
+    .card { position: sticky; top: calc(var(--top) + var(--i) * var(--strip)); margin-bottom: calc(var(--dwell) + (var(--n) - 1 - var(--i)) * var(--strip)); }
+    .card-body { height: clamp(360px, calc(100vh - var(--top) - var(--n) * var(--strip) - 16px), 520px); }
+  }
+  @media (max-width: 1100px), (max-height: 699px) {
+    .card { margin-bottom: 56px; }
+    .card-body { grid-template-columns: 1fr; gap: 24px; }
+  }
+  @media (max-width: 720px) {
+    .strip { grid-template-columns: 1fr; row-gap: 8px; height: auto; padding: 16px 0 4px; }
+    .name { color: var(--ink); padding-right: 120px; }
+    .when { top: 18px; }
+  }
+
+  /* Phones and tablets: every card fills the screen under the header and the next slides over it. No strip pile, it would eat the screen. */
+  @media (max-width: 1100px) and (min-height: 600px) {
+    .mark { scroll-margin-top: calc(var(--top) - 96px); }
+    .card { position: sticky; top: var(--top); display: flex; flex-direction: column; height: calc(100svh - var(--top)); margin-bottom: 0; }
+    .card-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px; }
+    .card-text { flex: none; }
+    .card-body :global(img) { flex: 0 1 auto; height: auto; aspect-ratio: 16 / 10; }
+    .closing { margin-top: 64px; }
+  }
+
+  @media (max-width: 720px) { .stack { --top: 72px; } }
+</style>
