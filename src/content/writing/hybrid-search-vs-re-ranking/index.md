@@ -9,7 +9,7 @@ tags:
 cover: cover.png
 series: measuring-rag
 part: 1
-draft: true
+draft: false
 bodyImages:
   - first-stage.png
   - fusion-lost-spotify.png
@@ -90,7 +90,7 @@ The chunks had started to look the same, because each one now opened with a simi
 
 My first re-ranker was a reasoning model that returned a sorted list. It scored just as well, but it added about 1.7 seconds to each question. Paying a reasoning model to sort ten passages made no sense to me.
 
-So I switched to OpenAI's [Decisions API](https://developers.openai.com/api/docs/guides/decisions) a [system-1 model](/writing/what-is-a-system-1-model/post.md). You ask yes/no questions about a text, and it returns a probability for each one. I ask one question per passage, all in one request. That added about 0.2 seconds, and it costs about $0.21 for 1,000 searches.
+So I switched to OpenAI's [Decisions API](https://developers.openai.com/api/docs/guides/decisions) a [system-1 model](/writing/system-1-model-basics). You ask yes/no questions about a text, and it returns a probability for each one. I ask one question per passage, all in one request. That added about 0.2 seconds, and it costs about $0.21 for 1,000 searches.
 
 ## Would I skip hybrid search again?
 
