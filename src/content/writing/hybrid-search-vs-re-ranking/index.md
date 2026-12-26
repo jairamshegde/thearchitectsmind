@@ -98,7 +98,7 @@ For a small policy in plain language, yes. If your documents are full of product
 
 Anthropic tested on codebases, fiction and papers, with far more text than I have. My result doesn't disagree with theirs. It only says that a gain on a big mixed collection may not show up on 43 short sections. Thirty-four questions is also a small test, and one question moves recall by up to 3 points.
 
-There is one thing I left out. The first version of this re-ranker made my search [much worse](/writing/measuring-rag/my-reranker-made-retrieval-worse), and the model wasn't to blame.
+There is one thing I left out. The first version of this re-ranker made my search [much worse](/writing/measuring-rag/re-ranker-made-retrieval-worse), and the model wasn't to blame.
 
 > [!NOTE]
 > Setup: `text-embedding-3-small`, my own BM25, RRF with k = 60, `gpt-6-luna` for the Decisions API, December 2026. The [eval script](https://github.com/jairamshegde/expense-compliance-assistant/blob/main/evals/retrieval.py) and the [full tables](https://github.com/jairamshegde/expense-compliance-assistant/blob/main/docs/adr/0003-retrieval-design.md) are in the repo. The company and its policy are fictional.
