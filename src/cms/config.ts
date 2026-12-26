@@ -59,7 +59,7 @@ const series = {
   create: true,
   slug: editableSlug,
   ...besideEntry,
-  fields: [title, text('description', 'Description', { hint: 'Shown at the top of the series page.' })],
+  fields: [title, text('description', 'Description', { hint: 'Shown at the top of the series page.' }), { ...featured, hint: 'Shows once the series has 3 published parts.' }],
 };
 
 type FolderCollection = ReturnType<typeof folder> | typeof series;

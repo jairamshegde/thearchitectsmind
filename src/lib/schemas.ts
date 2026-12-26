@@ -28,6 +28,7 @@ export const writingSchema = <I extends z.ZodType>(image: ImageFn<I>) =>
 export const seriesSchema = z.object({
   title: z.string().min(1),
   description: z.string().min(1),
+  featured: z.boolean().default(false),
 });
 
 export const noteSchema = z.object({

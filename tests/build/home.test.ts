@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { parseFrontmatter } from '@astrojs/markdown-remark';
 import { describe, expect, it } from 'vitest';
 import { BASE, page, published } from './helpers';
 
@@ -39,16 +41,29 @@ describe('home page', () => {
     }
   });
 
-  it('gives a series with enough parts its own section: name, size, a button and its latest three parts, newest first', () => {
-    const section = home.querySelectorAll('#series .series').find((el) => el.querySelector('h2')?.text === 'Mingraph')!;
-    expect(section.querySelector('.series-meta')?.text).toMatch(/^\d+ parts · \d+ min$/);
-    const cta = section.querySelector('a.pill')!;
-    expect(cta.text.trim()).toBe('Read the series');
-    expect(cta.getAttribute('href')).toBe(`${BASE}/writing/mingraph/`);
-    const parts = section.querySelectorAll('a.idea');
-    const latest = published('writing').filter((p) => p.data.series === 'mingraph').sort((a, b) => b.data.part - a.data.part).slice(0, 3);
-    expect(parts.map((p) => p.getAttribute('href'))).toEqual(latest.map((p) => `${BASE}${p.route}`));
-    for (const p of parts) expect(p.querySelector('.idea-meta')?.text).toMatch(/^\d+ min$/);
+  it('gives each series on the page its own section: name, size, a button and its latest three parts, newest first', () => {
+    for (const section of home.querySelectorAll('#series .series')) {
+      expect(section.querySelector('h2')?.text).toBeTruthy();
+      expect(section.querySelector('.series-meta')?.text).toMatch(/^\d+ parts · \d+ min$/);
+      const cta = section.querySelector('a.pill')!;
+      expect(cta.text.trim()).toBe('Read the series');
+      const id = cta.getAttribute('href')!.split('/').at(-2);
+      const parts = section.querySelectorAll('a.idea');
+      const latest = published('writing').filter((p) => p.data.series === id).sort((a, b) => b.data.part - a.data.part).slice(0, 3);
+      expect(parts.map((p) => p.getAttribute('href'))).toEqual(latest.map((p) => `${BASE}${p.route}`));
+      for (const p of parts) expect(p.querySelector('.idea-meta')?.text).toMatch(/^\d+ min$/);
+    }
+  });
+
+  it('shows only the series ticked for the home page', () => {
+    const dir = 'src/content/series';
+    const posts = published('writing');
+    const ticked = readdirSync(dir)
+      .filter((file) => parseFrontmatter(readFileSync(`${dir}/${file}`, 'utf8')).frontmatter.featured)
+      .map((file) => file.replace(/\.md$/, ''))
+      .filter((id) => posts.filter((p) => p.data.series === id).length >= 3);
+    const shown = home.querySelectorAll('#series .series a.pill').map((a) => a.getAttribute('href'));
+    expect(shown.sort()).toEqual(ticked.map((id) => `${BASE}/writing/${id}/`).sort());
   });
 
   it('shows the cover on every card as a decorative picture', () => {
